@@ -4,7 +4,7 @@
         <title></title>
         <link>undefined</link>
         <description>undefined</description>
-        <lastBuildDate>Fri, 25 Dec 2026 03:20:40 GMT</lastBuildDate>
+        <lastBuildDate>Fri, 25 Dec 2026 03:24:48 GMT</lastBuildDate>
         <docs>https://validator.w3.org/feed/docs/rss2.html</docs>
         <generator>Joplin Pages Publisher</generator>
         <item>
@@ -368,6 +368,86 @@ stat <span class="hljs-regexp">/home/u</span>ser<span class="hljs-regexp">/.dock
 2.或使用如下命令修改所有者和用户组:</p>
 <div><pre class="hljs"><code>sudo <span class="hljs-keyword">chown</span> <span class="hljs-string">"$USER"</span>:<span class="hljs-string">"$USER"</span> /home/<span class="hljs-string">"$USER"</span>/.docker -R
 sudo <span class="hljs-keyword">chmod</span> g+rwx <span class="hljs-string">"$HOME/.docker"</span> -R</code></pre></div>
+]]></content:encoded>
+        </item>
+        <item>
+            <title><![CDATA[k8s pod重启和pod内容器重启的区别对比]]></title>
+            <guid>a5612c1496974653a09b018f227405d2</guid>
+            <pubDate>Tue, 18 Feb 2025 02:40:20 GMT</pubDate>
+            <content:encoded><![CDATA[<p> </p>
+<table>
+<thead>
+<tr>
+<th style="text-align:left">对比维度</th>
+<th style="text-align:left"><strong>Pod 重启（传统重建模式）</strong></th>
+<th style="text-align:left"><strong>Pod 内的容器重启</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:left"><strong>本质</strong></td>
+<td style="text-align:left">删除原有的 Pod 对象，创建一个全新的 Pod 对象来替代</td>
+<td style="text-align:left">Pod 对象保持不变，仅销毁并重新创建其中的一个或多个容器</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>Pod UID</strong></td>
+<td style="text-align:left"><strong>改变</strong>（新 Pod 有新的唯一标识）</td>
+<td style="text-align:left"><strong>不变</strong></td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>Pod 名字</strong></td>
+<td style="text-align:left"><strong>通常改变</strong>（若由 Deployment 等控制器管理，新 Pod 名字会带随机后缀；静态 Pod 名字可能不变但 UID 变）</td>
+<td style="text-align:left"><strong>不变</strong></td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>Pod IP 地址</strong></td>
+<td style="text-align:left"><strong>改变</strong>（新网络命名空间，重新分配 IP）</td>
+<td style="text-align:left"><strong>不变</strong>（复用原网络命名空间）</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>挂载的卷（emptyDir）</strong></td>
+<td style="text-align:left"><strong>清空</strong>（emptyDir 生命周期跟随 Pod，Pod 删除即丢失）</td>
+<td style="text-align:left"><strong>保留</strong>（emptyDir 跟随 Pod，容器重启不影响）</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>挂载的卷（PVC）</strong></td>
+<td style="text-align:left">保留数据，但卷会<strong>卸载并重新挂载</strong>到新 Pod</td>
+<td style="text-align:left"><strong>保持挂载</strong>，容器重启过程不中断</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>Init 容器</strong></td>
+<td style="text-align:left"><strong>重新执行</strong>（新 Pod 启动会完整运行 Init 容器）</td>
+<td style="text-align:left"><strong>不重新执行</strong>（除非 Pod 整体重启）</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>触发方式示例</strong></td>
+<td style="text-align:left"><code>kubectl delete pod</code>、节点故障、<code>kubectl rollout restart</code>、更新 Pod 模板</td>
+<td style="text-align:left">容器进程崩溃、存活探针失败、手动删除容器（不常见）</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>适用场景</strong></td>
+<td style="text-align:left">需要彻底清理环境（如内核问题）、更新镜像或配置、迁移 Pod 到新节点</td>
+<td style="text-align:left">容器应用自身崩溃需快速恢复，且希望保留网络连接和临时数据</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>影响范围</strong></td>
+<td style="text-align:left">整个 Pod 及所有容器被重建，可能造成短暂服务中断（取决于副本数）</td>
+<td style="text-align:left">仅影响单个容器，Pod 内的其他容器（如边车容器）不受影响</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>Kubernetes 版本</strong></td>
+<td style="text-align:left">v1.35 之前及现在的默认行为</td>
+<td style="text-align:left">所有版本均支持</td>
+</tr>
+</tbody>
+</table>
+<h3 id="补充说明">补充说明</h3>
+<ul>
+<li><strong>Pod 名字的变化</strong>：如果你直接管理一个独立的 Pod（不通过控制器），手动删除后重建一个同名 Pod，UID 和 IP 仍会改变。因此从系统层面看，这仍是不同的 Pod。</li>
+<li><strong>新特性</strong>：Kubernetes v1.35+ 引入了真正的**“就地重启所有容器”**功能，它介于两者之间——保留 Pod 元数据和网络存储，但重新运行 Init 容器并重启所有业务容器。此表主要对比最常见的传统模式。</li>
+<li><strong>实际感知</strong>：对于依赖 Pod IP 的服务发现（如传统 headless Service），Pod 重启会导致 IP 变化，而容器重启则不会。</li>
+</ul>
+<p>希望这个表格能让你对两者的区别一目了然。</p>
 ]]></content:encoded>
         </item>
     </channel>

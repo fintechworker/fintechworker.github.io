@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<!-- head--->
+    
+	<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no, minimum-scale=1.0, maximum-scale=1.0"/>
+    <meta charset="UTF-8">
+	<meta name="keywords" content="IT,Linux,Docker,K8S,网络, Java, Python, XHTML, JavaScript">
+	<meta name="keywords" content="IT民工,IT Worker">
+	<meta name="description" content="IT技术分享">
+    <!-- libs css-->
+    <link rel="stylesheet" href="/_assets/css/bootstrap.css">
+    <link rel="stylesheet" href="/_assets/css/tool.css">
+    <!-- libs js -->
+    <script src="/_assets/js/jquery-1.8.2.min.js"></script>
+    <script src="/_assets/js/jquery.ba-hashchange.js"></script>
+    <!--<script src="/_assets/js/onePage.js"></script>-->
+    <script src="/_assets/js/tool.js"></script>
+    <script src="/_assets/js/base.js"></script>
+    <!-- style -->
+    <link rel="stylesheet" href="/_assets/style.css">
+    <link rel="stylesheet" href="/_assets/css/media.css">
+	<meta name="keywords" content="k8s pod重启和pod内容器重启的区别对比">
+    <title>k8s pod重启和pod内容器重启的区别对比-IT民工</title>
+</head>
+<body>
+<!-- 头部 -->
+<div class="header">
+    <div class="container header-all phone">
+        <div class="logo"><a href="/index.html"><img src="/_assets/images/logo.png"/></a></div>
+        <div class="phone-show" id="phone-show">
+            <div></div>
+            <div></div>
+            <div></div>
+        </div>
+        <ul class="nav" id="header-nav">
+		
+		
+		
+          <li><a href="/index.html"><i class="iconfont">&#xe6cb;</i>首页</a></li>
+        
+		
+          <li><a href="/archives.html"><i class="iconfont">&#xe690;</i>归档</a></li>
+        
+		
+          <li><a href="/about.html"><i class="iconfont">&#xe69e;</i>关于</a></li>
+        
+		 
+		
+          <li><a href="/rss.xml"><i class="iconfont">&#xe6cb;</i>RSS</a></li>
+          
+	           
+        </ul>
+    </div>
+</div>
+<t></t>
+
+<!-- 内容 -->
+<div class="content container" data-content>
+    <!-- 一级 -->
+					
+    <ul class="list row bj-white" id="list-1">
+        <li class="title">
+            <i class="iconfont c-hong">&#xe940;</i>热门推介<label>欢迎访问IT民工的网站！</label>
+        </li>
+        <div>
+            <li class="cont-req">
+                <a class="t1_pick"><img src="/_assets/images/header-img-1.jpg"/></a>
+				
+					<h3><a href="/article/007.-dockerfile.html" >007.使用 Dockerfile 定制镜像</a></h3>
+
+				
+            </li>
+            <li class="cont-req">
+                <a class="t1_pick"><img src="/_assets/images/header-img-2.jpg"/></a>
+				
+					<h3><a href="/article/006.docker.html" >006.docker命令</a></h3>
+				
+            </li>
+            <li class="cont-req">
+                <a class="t1_pick"><img src="/_assets/images/header-img-3.jpg"/></a>
+				
+					<h3><a href="/article/005.centos-docker.html" >005.CentOS - Docker</a></h3>
+				
+            </li>
+            <li class="cont-req">
+                <a class="t1_pick"><img src="/_assets/images/header-img-4.jpg"/></a>
+				
+					<h3><a href="/article/004.docker0.html" >004.修改docker0网桥地址</a></h3>
+				
+				
+            </li>
+            <li class="cont-req">
+                <a class="t1_pick"><img src="/_assets/images/header-img-5.jpg"/></a>
+				
+					<h3><a href="/article/003.docker.html" >003.docker自定义数据目录</a></h3>
+				
+				
+            </li>
+        </div>
+    </ul>
+    <!-- 二级 -->
+    <div class="love2" >
+
+        <div class="left">
+            <!-- 文章主体 -->
+            <div class="contents">
+                <div class="title">k8s pod重启和pod内容器重启的区别对比</div>
+                <div class="title_t">时间：2025-02-18 10:40丨编辑：<a href="/index.html">IT民工</a></div>
+                <div class="ner">
+                  <p> </p>
+<table>
+<thead>
+<tr>
+<th style="text-align:left">对比维度</th>
+<th style="text-align:left"><strong>Pod 重启（传统重建模式）</strong></th>
+<th style="text-align:left"><strong>Pod 内的容器重启</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:left"><strong>本质</strong></td>
+<td style="text-align:left">删除原有的 Pod 对象，创建一个全新的 Pod 对象来替代</td>
+<td style="text-align:left">Pod 对象保持不变，仅销毁并重新创建其中的一个或多个容器</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>Pod UID</strong></td>
+<td style="text-align:left"><strong>改变</strong>（新 Pod 有新的唯一标识）</td>
+<td style="text-align:left"><strong>不变</strong></td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>Pod 名字</strong></td>
+<td style="text-align:left"><strong>通常改变</strong>（若由 Deployment 等控制器管理，新 Pod 名字会带随机后缀；静态 Pod 名字可能不变但 UID 变）</td>
+<td style="text-align:left"><strong>不变</strong></td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>Pod IP 地址</strong></td>
+<td style="text-align:left"><strong>改变</strong>（新网络命名空间，重新分配 IP）</td>
+<td style="text-align:left"><strong>不变</strong>（复用原网络命名空间）</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>挂载的卷（emptyDir）</strong></td>
+<td style="text-align:left"><strong>清空</strong>（emptyDir 生命周期跟随 Pod，Pod 删除即丢失）</td>
+<td style="text-align:left"><strong>保留</strong>（emptyDir 跟随 Pod，容器重启不影响）</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>挂载的卷（PVC）</strong></td>
+<td style="text-align:left">保留数据，但卷会<strong>卸载并重新挂载</strong>到新 Pod</td>
+<td style="text-align:left"><strong>保持挂载</strong>，容器重启过程不中断</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>Init 容器</strong></td>
+<td style="text-align:left"><strong>重新执行</strong>（新 Pod 启动会完整运行 Init 容器）</td>
+<td style="text-align:left"><strong>不重新执行</strong>（除非 Pod 整体重启）</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>触发方式示例</strong></td>
+<td style="text-align:left"><code>kubectl delete pod</code>、节点故障、<code>kubectl rollout restart</code>、更新 Pod 模板</td>
+<td style="text-align:left">容器进程崩溃、存活探针失败、手动删除容器（不常见）</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>适用场景</strong></td>
+<td style="text-align:left">需要彻底清理环境（如内核问题）、更新镜像或配置、迁移 Pod 到新节点</td>
+<td style="text-align:left">容器应用自身崩溃需快速恢复，且希望保留网络连接和临时数据</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>影响范围</strong></td>
+<td style="text-align:left">整个 Pod 及所有容器被重建，可能造成短暂服务中断（取决于副本数）</td>
+<td style="text-align:left">仅影响单个容器，Pod 内的其他容器（如边车容器）不受影响</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>Kubernetes 版本</strong></td>
+<td style="text-align:left">v1.35 之前及现在的默认行为</td>
+<td style="text-align:left">所有版本均支持</td>
+</tr>
+</tbody>
+</table>
+<h3 id="补充说明">补充说明</h3>
+<ul>
+<li><strong>Pod 名字的变化</strong>：如果你直接管理一个独立的 Pod（不通过控制器），手动删除后重建一个同名 Pod，UID 和 IP 仍会改变。因此从系统层面看，这仍是不同的 Pod。</li>
+<li><strong>新特性</strong>：Kubernetes v1.35+ 引入了真正的**“就地重启所有容器”**功能，它介于两者之间——保留 Pod 元数据和网络存储，但重新运行 Init 容器并重启所有业务容器。此表主要对比最常见的传统模式。</li>
+<li><strong>实际感知</strong>：对于依赖 Pod IP 的服务发现（如传统 headless Service），Pod 重启会导致 IP 变化，而容器重启则不会。</li>
+</ul>
+<p>希望这个表格能让你对两者的区别一目了然。</p>
+
+                </div>
+				<div style="padding:15px;">
+				   <a href="javascript:;">
+						
+							标签: 
+									<span >k8s</span>
+									
+						</a>
+				</div>
+                <div class="label"> 转载请注明出处！--- IT民工 </div>
+               
+            </div>           
+        </div>
+	<!----侧边栏 --->
+	        <div class="right" id="list-right">
+            <!-- 关于我 -->
+            <div class="thisMe">
+                <div class="touPick">
+				<img src="/_assets/images/aboutme.jpg" alt="图片走丢了" title="IT民工"></div>
+				<ul>
+                    <li><b style="font-size:20px;">IT民工</b></li>
+                </ul>
+				<br>
+                <ul>
+                    <li><a href="/index.html" style="text-decoration:none;" title="主页" class="iconfont">&#xe619;</a></li>
+                    <li><a target="_blank" href="mailto:dliangliang@cock.li" title="联系我" style="text-decoration:none;" class="iconfont">&#xe667;</a></li>
+                    <li><a href="/about.html" style="text-decoration:none;" title="关于我" class="iconfont">&#xe645;</a></li>
+                </ul>
+            </div>
+            <!-- 建站史 -->
+            <div class="ku">
+                <div class="title">建站史</div>
+                <div class="shus">
+                    <div class="line"></div>
+                    <div class="shus-cont">
+                        <a>Joplin</a><br>
+                        <a>MarkDown</a><br>
+                        <a>Pages Publisher</a><br>
+                        <a>GitHub Pages</a><br>
+                        <a>Cloudflare Pages</a><br>
+                        <a>Vercel Project</a><br>
+                        <a href="javascript:;" class="href-all">查看全部</a>
+                    </div>
+                </div>
+            </div>
+   
+            <!-- 标签云 -->
+            <div class="labels" id="labels">
+                <div class="title">标签云</div>
+                <a>打工狗</a>
+                <a>代码奴</a>
+                <a>金融嗜好</a>
+                <a>X瘾患者</a>
+                <a>偶尔撸B</a>
+                <a>精分患者</a>
+                <a>软肋不少</a>
+                <a>喜历史</a>
+            </div>
+            <!-- 友情链接 -->
+            <div class="ku">
+                <div class="title">左邻右舍</div>
+                <div class="neighbor">
+                    <a target="_blank" href="https://www.zhihu.com/people/economicsshare" title="知乎：巴甫洛夫的实验">知乎：巴甫洛夫的实验</a>
+                    <a target="_blank" href="https://space.bilibili.com/18059632" title="B站：巴甫洛夫的实验">B站：巴甫洛夫的实验</a>
+                    <a target="_blank" href="https://author.baidu.com/home?from=bjh_article&app_id=1790832269223398" title="百家号：巴甫洛夫的实验">百家号：巴甫洛夫的实验</a>                  
+                    <a target="_blank" href="https://fintechworker.20160808.xyz" title="IT民工 On Cloudflare">IT民工&nbsp;On&nbsp;Cloudflare</a>                  
+                    <a target="_blank" href="https://fintechworker.github.io" title="IT民工 On GitHub">IT民工&nbsp;On&nbsp;GitHub</a>                  
+                    <a target="_blank" href="https://fintechworker-github-io.vercel.app" title="IT民工 On Vercel">IT民工&nbsp;On&nbsp;Vercel</a>                  
+                
+				</div>
+            </div>
+			 <!-- 建站史 -->
+            <div class="ku" style="height:300px;">
+                <div class="title">有点懒啊！</div>
+                <div class="neighbor" >
+他有点懒啊！
+				</div>
+            </div>
+        </div>
+
+    </div>
+</div>
+<!-- 底部 -->
+<div class="footer">
+    Design by <a href="#">IT民工</a>
+    <br>&copy; <script> document.write(new Date().getFullYear()); </script> <a href="#">IT民工</a>
+</div>
+
+<!-- 侧边栏 -->
+
+<div class="ce">
+    <a class="ceL" href="#" title="返回顶部"><i class="iconfont top">&#xe65b;</i></a>
+</div>
+
+
+</body>
+</html>
