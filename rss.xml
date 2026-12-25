@@ -4,11 +4,341 @@
         <title></title>
         <link>undefined</link>
         <description>undefined</description>
-        <lastBuildDate>Mon, 25 Mar 2024 09:43:33 GMT</lastBuildDate>
+        <lastBuildDate>Fri, 25 Dec 2026 02:38:15 GMT</lastBuildDate>
         <docs>https://validator.w3.org/feed/docs/rss2.html</docs>
         <generator>Joplin Pages Publisher</generator>
         <item>
-            <title><![CDATA[011.docker --link容器互联]]></title>
+            <title><![CDATA[k8s pod重启和pod内容器重启的区别对比]]></title>
+            <guid>a5612c1496974653a09b018f227405d2</guid>
+            <pubDate>Wed, 18 Feb 2026 02:40:20 GMT</pubDate>
+            <content:encoded><![CDATA[<p> </p>
+<table>
+<thead>
+<tr>
+<th style="text-align:left">对比维度</th>
+<th style="text-align:left"><strong>Pod 重启（传统重建模式）</strong></th>
+<th style="text-align:left"><strong>Pod 内的容器重启</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:left"><strong>本质</strong></td>
+<td style="text-align:left">删除原有的 Pod 对象，创建一个全新的 Pod 对象来替代</td>
+<td style="text-align:left">Pod 对象保持不变，仅销毁并重新创建其中的一个或多个容器</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>Pod UID</strong></td>
+<td style="text-align:left"><strong>改变</strong>（新 Pod 有新的唯一标识）</td>
+<td style="text-align:left"><strong>不变</strong></td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>Pod 名字</strong></td>
+<td style="text-align:left"><strong>通常改变</strong>（若由 Deployment 等控制器管理，新 Pod 名字会带随机后缀；静态 Pod 名字可能不变但 UID 变）</td>
+<td style="text-align:left"><strong>不变</strong></td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>Pod IP 地址</strong></td>
+<td style="text-align:left"><strong>改变</strong>（新网络命名空间，重新分配 IP）</td>
+<td style="text-align:left"><strong>不变</strong>（复用原网络命名空间）</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>挂载的卷（emptyDir）</strong></td>
+<td style="text-align:left"><strong>清空</strong>（emptyDir 生命周期跟随 Pod，Pod 删除即丢失）</td>
+<td style="text-align:left"><strong>保留</strong>（emptyDir 跟随 Pod，容器重启不影响）</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>挂载的卷（PVC）</strong></td>
+<td style="text-align:left">保留数据，但卷会<strong>卸载并重新挂载</strong>到新 Pod</td>
+<td style="text-align:left"><strong>保持挂载</strong>，容器重启过程不中断</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>Init 容器</strong></td>
+<td style="text-align:left"><strong>重新执行</strong>（新 Pod 启动会完整运行 Init 容器）</td>
+<td style="text-align:left"><strong>不重新执行</strong>（除非 Pod 整体重启）</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>触发方式示例</strong></td>
+<td style="text-align:left"><code>kubectl delete pod</code>、节点故障、<code>kubectl rollout restart</code>、更新 Pod 模板</td>
+<td style="text-align:left">容器进程崩溃、存活探针失败、手动删除容器（不常见）</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>适用场景</strong></td>
+<td style="text-align:left">需要彻底清理环境（如内核问题）、更新镜像或配置、迁移 Pod 到新节点</td>
+<td style="text-align:left">容器应用自身崩溃需快速恢复，且希望保留网络连接和临时数据</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>影响范围</strong></td>
+<td style="text-align:left">整个 Pod 及所有容器被重建，可能造成短暂服务中断（取决于副本数）</td>
+<td style="text-align:left">仅影响单个容器，Pod 内的其他容器（如边车容器）不受影响</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>Kubernetes 版本</strong></td>
+<td style="text-align:left">v1.35 之前及现在的默认行为</td>
+<td style="text-align:left">所有版本均支持</td>
+</tr>
+</tbody>
+</table>
+<h3 id="补充说明">补充说明</h3>
+<ul>
+<li><strong>Pod 名字的变化</strong>：如果你直接管理一个独立的 Pod（不通过控制器），手动删除后重建一个同名 Pod，UID 和 IP 仍会改变。因此从系统层面看，这仍是不同的 Pod。</li>
+<li><strong>新特性</strong>：Kubernetes v1.35+ 引入了真正的**“就地重启所有容器”**功能，它介于两者之间——保留 Pod 元数据和网络存储，但重新运行 Init 容器并重启所有业务容器。此表主要对比最常见的传统模式。</li>
+<li><strong>实际感知</strong>：对于依赖 Pod IP 的服务发现（如传统 headless Service），Pod 重启会导致 IP 变化，而容器重启则不会。</li>
+</ul>
+<p>希望这个表格能让你对两者的区别一目了然。</p>
+]]></content:encoded>
+        </item>
+        <item>
+            <title><![CDATA[0002.fork()和 clone() 对比]]></title>
+            <guid>1ded47379e274ca9846e0fae7fa937ca</guid>
+            <pubDate>Fri, 10 Oct 2025 09:29:36 GMT</pubDate>
+            <content:encoded><![CDATA[<p><code>fork()</code> 和 <code>clone()</code> 是 Linux 中用于创建新进程或线程的系统调用，但它们的设计目标、资源管理和使用场景有显著区别。以下是两者的详细对比：</p>
+<hr />
+<h3 id="1-基本定义与功能"><strong>1. 基本定义与功能</strong></h3>
+<h4 id="fork"><strong><code>fork()</code></strong></h4>
+<ul>
+<li><strong>功能</strong>：创建一个与父进程几乎完全相同的子进程。
+<ul>
+<li>子进程复制父进程的地址空间（通过写时复制技术）、文件描述符、信号处理函数等。</li>
+<li>子进程从 <code>fork()</code> 调用后的下一条指令开始执行。</li>
+</ul>
+</li>
+<li><strong>典型用途</strong>：传统 UNIX 进程模型中，用于创建独立的子进程（如运行新程序、并发任务）。</li>
+</ul>
+<h4 id="clone"><strong><code>clone()</code></strong></h4>
+<ul>
+<li><strong>功能</strong>：更底层、更灵活的进程/线程创建机制。
+<ul>
+<li>允许通过参数标志（flags）控制父子进程之间共享的资源（如地址空间、文件描述符、信号处理等）。</li>
+<li>可以创建进程或线程（取决于共享的资源）。</li>
+</ul>
+</li>
+<li><strong>典型用途</strong>：创建线程（如 POSIX 线程库 <code>pthread</code> 的底层实现）、轻量级进程（如 Nginx 的 worker 进程）。</li>
+</ul>
+<hr />
+<h3 id="2-资源管理与共享"><strong>2. 资源管理与共享</strong></h3>
+<h4 id="fork-2"><strong><code>fork()</code></strong></h4>
+<ul>
+<li><strong>资源复制</strong>：
+<ul>
+<li>使用 <strong>写时复制（Copy-on-Write, COW）</strong>：父子进程共享物理内存页，直到其中一个进程尝试修改数据时才复制页。</li>
+<li>默认情况下，父子进程的资源（如地址空间、文件描述符）是独立的。</li>
+</ul>
+</li>
+<li><strong>限制</strong>：无法自定义共享的资源，只能完全复制或完全独立。</li>
+</ul>
+<h4 id="clone-2"><strong><code>clone()</code></strong></h4>
+<ul>
+<li><strong>资源控制</strong>：
+<ul>
+<li>通过传递 <strong>参数标志（flags）</strong> 指定共享的资源，例如：
+<ul>
+<li><code>CLONE_VM</code>：共享地址空间（类似线程）。</li>
+<li><code>CLONE_FS</code>：共享文件系统信息（当前目录、umask）。</li>
+<li><code>CLONE_FILES</code>：共享文件描述符表。</li>
+<li><code>CLONE_SIGHAND</code>：共享信号处理函数。</li>
+<li><code>CLONE_THREAD</code>：加入父进程的线程组（用于创建线程）。</li>
+</ul>
+</li>
+<li>灵活控制父子进程的隔离程度。</li>
+</ul>
+</li>
+<li><strong>优势</strong>：可以创建轻量级的线程（共享资源）或完全独立的进程（不共享资源）。</li>
+</ul>
+<hr />
+<h3 id="3-实现与调用关系"><strong>3. 实现与调用关系</strong></h3>
+<ul>
+<li><strong><code>fork()</code> 的底层实现</strong>：
+<ul>
+<li>实际上是 <code>clone()</code> 的封装，调用时传递特定的参数标志：<div><pre class="hljs"><code>clone(SIGCHLD, <span class="hljs-number">0</span>); <span class="hljs-comment">// 父子进程完全独立</span></code></pre></div>
+</li>
+<li>等效于创建一个完全复制父进程资源的子进程。</li>
+</ul>
+</li>
+<li><strong><code>vfork()</code> 的实现</strong>：
+<ul>
+<li>也是 <code>clone()</code> 的封装，调用时传递：<div><pre class="hljs"><code>clone(CLONE_VFORK | CLONE_VM | SIGCHLD, <span class="hljs-number">0</span>);</code></pre></div>
+</li>
+<li>子进程共享父进程的地址空间，且父进程会被阻塞，直到子进程调用 <code>exec()</code> 或退出。</li>
+</ul>
+</li>
+</ul>
+<hr />
+<h3 id="4-使用场景"><strong>4. 使用场景</strong></h3>
+<h4 id="fork-的典型场景"><strong><code>fork()</code> 的典型场景</strong></h4>
+<ol>
+<li><strong>运行新程序</strong>：<code>fork()</code> 后调用 <code>exec()</code> 替换子进程的地址空间。<div><pre class="hljs"><code><span class="hljs-type">pid_t</span> pid = fork();
+<span class="hljs-keyword">if</span> (pid == <span class="hljs-number">0</span>) {
+    execl(<span class="hljs-string">"/bin/ls"</span>, <span class="hljs-string">"ls"</span>, <span class="hljs-literal">NULL</span>); <span class="hljs-comment">// 子进程运行新程序</span>
+}</code></pre></div>
+</li>
+<li><strong>并发任务</strong>：父进程和子进程并行执行不同任务。</li>
+<li><strong>服务器模型</strong>：父进程监听请求，子进程处理每个客户端连接。</li>
+</ol>
+<h4 id="clone-的典型场景"><strong><code>clone()</code> 的典型场景</strong></h4>
+<ol>
+<li><strong>线程创建</strong>：通过共享资源（如 <code>CLONE_VM</code>、<code>CLONE_FILES</code>）创建线程。<div><pre class="hljs"><code>clone(main_function, <span class="hljs-built_in">stack</span>, CLONE_VM | CLONE_THREAD | CLONE_SIGHAND, <span class="hljs-literal">NULL</span>);</code></pre></div>
+</li>
+<li><strong>轻量级进程</strong>：需要部分共享资源的场景（如协程、Nginx 的 worker 进程）。</li>
+<li><strong>内核级线程</strong>：内核线程（无用户地址空间）通过 <code>clone()</code> 创建。</li>
+</ol>
+<hr />
+<h3 id="5-性能与开销"><strong>5. 性能与开销</strong></h3>
+<ul>
+<li><strong><code>fork()</code> 的开销</strong>：
+<ul>
+<li>写时复制减少了初始复制的开销，但完全复制的资源（如文件描述符表）仍然需要一定开销。</li>
+<li>适合需要完全独立的进程场景。</li>
+</ul>
+</li>
+<li><strong><code>clone()</code> 的开销</strong>：
+<ul>
+<li>通过共享资源显著降低内存和 CPU 开销，但需要显式管理共享的复杂性。</li>
+<li>更适合需要并发但资源隔离要求较低的场景（如多线程）。</li>
+</ul>
+</li>
+</ul>
+<hr />
+<h3 id="6-内核视角进程与线程的模糊化"><strong>6. 内核视角：进程与线程的模糊化</strong></h3>
+<ul>
+<li><strong>Linux 的统一任务模型</strong>：
+<ul>
+<li>Linux 不区分进程和线程，统称为 <strong>任务（task）</strong>。</li>
+<li>通过 <code>clone()</code> 的参数标志控制任务的隔离程度。</li>
+<li>例如：
+<ul>
+<li>完全独立的任务（<code>fork()</code>）：等价于传统进程。</li>
+<li>共享地址空间的任务（<code>CLONE_VM</code>）：等价于线程。</li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+<hr />
+<h3 id="7-示例对比"><strong>7. 示例对比</strong></h3>
+<h4 id="fork-示例"><strong><code>fork()</code> 示例</strong></h4>
+<div><pre class="hljs"><code><span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;unistd.h&gt;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;stdio.h&gt;</span></span>
+
+<span class="hljs-type">int</span> <span class="hljs-title function_">main</span><span class="hljs-params">()</span> {
+    <span class="hljs-type">pid_t</span> pid = fork();
+    <span class="hljs-keyword">if</span> (pid == <span class="hljs-number">0</span>) {
+        <span class="hljs-built_in">printf</span>(<span class="hljs-string">"Child process: PID=%d\n"</span>, getpid());
+    } <span class="hljs-keyword">else</span> {
+        <span class="hljs-built_in">printf</span>(<span class="hljs-string">"Parent process: PID=%d, Child PID=%d\n"</span>, getpid(), pid);
+    }
+    <span class="hljs-keyword">return</span> <span class="hljs-number">0</span>;
+}</code></pre></div>
+<h4 id="clone-示例"><strong><code>clone()</code> 示例</strong></h4>
+<div><pre class="hljs"><code><span class="hljs-meta">#<span class="hljs-keyword">define</span> _GNU_SOURCE</span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;sched.h&gt;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;stdio.h&gt;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;stdlib.h&gt;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;unistd.h&gt;</span></span>
+
+<span class="hljs-meta">#<span class="hljs-keyword">define</span> STACK_SIZE (1024 * 1024)</span>
+
+<span class="hljs-type">int</span> <span class="hljs-title function_">child_func</span><span class="hljs-params">(<span class="hljs-type">void</span>* arg)</span> {
+    <span class="hljs-built_in">printf</span>(<span class="hljs-string">"Child thread: PID=%d\n"</span>, getpid());
+    <span class="hljs-keyword">return</span> <span class="hljs-number">0</span>;
+}
+
+<span class="hljs-type">int</span> <span class="hljs-title function_">main</span><span class="hljs-params">()</span> {
+    <span class="hljs-type">void</span>* <span class="hljs-built_in">stack</span> = <span class="hljs-built_in">malloc</span>(STACK_SIZE);
+    <span class="hljs-type">pid_t</span> pid = clone(child_func, <span class="hljs-built_in">stack</span> + STACK_SIZE, CLONE_VM | CLONE_THREAD, <span class="hljs-literal">NULL</span>);
+    <span class="hljs-keyword">if</span> (pid == <span class="hljs-number">0</span>) {
+        <span class="hljs-comment">// 子线程退出</span>
+        <span class="hljs-built_in">exit</span>(<span class="hljs-number">0</span>);
+    }
+    <span class="hljs-built_in">printf</span>(<span class="hljs-string">"Parent process: PID=%d, Child TID=%d\n"</span>, getpid(), pid);
+    <span class="hljs-built_in">free</span>(<span class="hljs-built_in">stack</span>);
+    <span class="hljs-keyword">return</span> <span class="hljs-number">0</span>;
+}</code></pre></div>
+<hr />
+<h3 id="8-总结对比表"><strong>8. 总结对比表</strong></h3>
+<table>
+<thead>
+<tr>
+<th><strong>特性</strong></th>
+<th><strong><code>fork()</code></strong></th>
+<th><strong><code>clone()</code></strong></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>资源管理</strong></td>
+<td>完全复制（写时复制）</td>
+<td>可定制共享（通过 flags 控制）</td>
+</tr>
+<tr>
+<td><strong>默认行为</strong></td>
+<td>创建完全独立的子进程</td>
+<td>需要显式指定共享资源</td>
+</tr>
+<tr>
+<td><strong>典型用途</strong></td>
+<td>创建独立进程、运行新程序</td>
+<td>创建线程、轻量级进程、内核线程</td>
+</tr>
+<tr>
+<td><strong>性能开销</strong></td>
+<td>相对较高（需复制资源）</td>
+<td>可显著降低开销（共享资源）</td>
+</tr>
+<tr>
+<td><strong>内核实现</strong></td>
+<td>封装自 <code>clone()</code></td>
+<td>内核原生支持，更底层</td>
+</tr>
+<tr>
+<td><strong>是否支持线程</strong></td>
+<td>否（需配合 <code>exec()</code>）</td>
+<td>是（通过共享资源标志）</td>
+</tr>
+<tr>
+<td><strong>父子进程关系</strong></td>
+<td>独立进程</td>
+<td>可为线程或独立进程</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h3 id="9-选择建议"><strong>9. 选择建议</strong></h3>
+<ul>
+<li><strong>使用 <code>fork()</code></strong>：
+<ul>
+<li>需要完全独立的进程（如运行新程序、传统服务器模型）。</li>
+<li>不需要精细控制资源共享。</li>
+</ul>
+</li>
+<li><strong>使用 <code>clone()</code></strong>：
+<ul>
+<li>需要创建线程或多线程应用（如 POSIX 线程库底层实现）。</li>
+<li>需要自定义父子进程的资源共享（如共享内存、文件描述符）。</li>
+<li>需要轻量级进程（如 Nginx 的 worker 进程）。</li>
+</ul>
+</li>
+</ul>
+<hr />
+<h3 id="10-补充说明"><strong>10. 补充说明</strong></h3>
+<ul>
+<li><strong><code>vfork()</code> 的特殊性</strong>：
+<ul>
+<li><code>vfork()</code> 是 <code>fork()</code> 的变种，但子进程与父进程共享地址空间，且父进程被阻塞，直到子进程调用 <code>exec()</code> 或退出。</li>
+<li>已逐渐被 <code>clone()</code> 取代，因为 <code>clone()</code> 提供了更灵活的共享控制。</li>
+</ul>
+</li>
+<li><strong>POSIX 线程（<code>pthread</code>）</strong>：
+<ul>
+<li><code>pthread_create()</code> 底层通过 <code>clone()</code> 实现，共享地址空间、文件描述符等资源。</li>
+</ul>
+</li>
+</ul>
+<hr />
+<p>通过理解 <code>fork()</code> 和 <code>clone()</code> 的区别，可以更高效地设计 Linux 程序的并发模型，并根据需求选择合适的系统调用。</p>
+]]></content:encoded>
+        </item>
+        <item>
+            <title><![CDATA[docker --link容器互联]]></title>
             <guid>1bb67b24f231401e821f1e5b415498bf</guid>
             <pubDate>Mon, 25 Mar 2024 03:15:52 GMT</pubDate>
             <content:encoded><![CDATA[<h4 id="docker-link容器互联">docker --link容器互联</h4>
@@ -36,7 +366,7 @@ tomcat和mysql建立link之后,在tomcat里可以直接ping通mysql的容器名.
 ]]></content:encoded>
         </item>
         <item>
-            <title><![CDATA[010.Docker save 和 export 命令的区别]]></title>
+            <title><![CDATA[Docker save 和 export 命令的区别]]></title>
             <guid>a5617dc9eeca43b2a090679d9b108dcb</guid>
             <pubDate>Mon, 25 Mar 2024 01:37:37 GMT</pubDate>
             <content:encoded><![CDATA[<blockquote>
@@ -688,137 +1018,6 @@ docker exec 后边可以跟多个参数，这里主要说明 -i -t 参数。<br 
 <h3 id="14清理所有处于终止状态的容器">14.清理所有处于终止状态的容器</h3>
 <p>用 docker container ls -a 命令可以查看所有已经创建的包括终止状态的容器，如果数量太多要一个个删除可能会很麻烦，用下面的命令可以清理掉所有处于终止状态的容器。<br />
 <code>$ docker container prune</code></p>
-]]></content:encoded>
-        </item>
-        <item>
-            <title><![CDATA[Centos安装docker]]></title>
-            <guid>aa1cd4c0f756490abd47ce04310b4d6e</guid>
-            <pubDate>Sun, 04 Feb 2024 09:25:34 GMT</pubDate>
-            <content:encoded><![CDATA[<h2 id="centos">CentOS</h2>
-<p>警告：切勿在没有配置 Docker YUM 源的情况下直接使用 yum 命令安装 Docker.</p>
-<h3 id="准备工作">准备工作</h3>
-<p><strong>系统要求</strong><br />
-Docker 支持 64 位版本 CentOS 7/8，并且要求内核版本不低于 3.10。 CentOS 7 满足最低内核的要求，但由于内核版本比较低，部分功能（如 overlay2 存储层驱动）无法使用，并且部分功能可能不太稳定。<br />
-卸载旧版本<br />
-旧版本的 Docker 称为 docker 或者 docker-engine，使用以下命令卸载旧版本：</p>
-<div><pre class="hljs"><code>                  docker-client <span class="hljs-string">\</span>
-                  docker-client-latest <span class="hljs-string">\</span>
-                  docker-common <span class="hljs-string">\</span>
-                  docker-latest <span class="hljs-string">\</span>
-                  docker-latest-logrotate <span class="hljs-string">\</span>
-                  docker-logrotate <span class="hljs-string">\</span>
-                  docker-selinux <span class="hljs-string">\</span>
-                  docker-engine-selinux <span class="hljs-string">\</span>
-                  docker-engine</code></pre></div>
-<p>使用 yum 安装<br />
-执行以下命令安装依赖包：<br />
-<code>$ sudo yum install -y yum-utils</code><br />
-鉴于国内网络问题，强烈建议使用国内源，官方源请在注释中查看。<br />
-执行下面的命令添加 yum 软件源：</p>
-<div><pre class="hljs"><code>$ sudo yum-config-manager \
-    --add-repo \
-    https:<span class="hljs-regexp">//mi</span>rrors.aliyun.com<span class="hljs-regexp">/docker-ce/</span>linux<span class="hljs-regexp">/centos/</span>docker-ce.repo
-​
-$ sudo sed -i <span class="hljs-string">'s/download.docker.com/mirrors.aliyun.com\/docker-ce/g'</span> <span class="hljs-regexp">/etc/yum</span>.repos.d/docker-ce.repo
-​
-<span class="hljs-comment"># 官方源</span>
-<span class="hljs-comment"># $ sudo yum-config-manager \</span>
-<span class="hljs-comment">#     --add-repo \</span>
-<span class="hljs-comment">#     https://download.docker.com/linux/centos/docker-ce.repo</span></code></pre></div>
-<p>如果需要测试版本的 Docker 请执行以下命令：<br />
-<code>$ sudo yum-config-manager --enable docker-ce-test</code><br />
-安装 Docker<br />
-更新 yum 软件源缓存，并安装 docker-ce。<br />
-<code>$ sudo yum install docker-ce docker-ce-cli containerd.io</code><br />
-CentOS8 额外设置<br />
-由于 CentOS8 防火墙使用了 nftables，但 Docker 尚未支持 nftables， 我们可以使用如下设置使用 iptables：<br />
-更改 /etc/firewalld/firewalld.conf<br />
-<code># FirewallBackend=nftables FirewallBackend=iptables 或者执行如下命令： $ firewall-cmd --permanent --zone=trusted --add-interface=docker0 ​ $ firewall-cmd --reload </code><br />
-使用脚本自动安装<br />
-在测试或开发环境中 Docker 官方为了简化安装流程，提供了一套便捷的安装脚本，CentOS 系统上可以使用这套脚本安装，另外可以通过 --mirror 选项使用国内源进行安装：<br />
-若你想安装测试版的 Docker, 请从 test.docker.com 获取脚本</p>
-<div><pre class="hljs"><code><span class="hljs-comment"># $ curl -fsSL test.docker.com -o get-docker.sh</span>
-$ <span class="hljs-string">curl</span> -<span class="hljs-string">fsSL</span> <span class="hljs-string">get</span>.<span class="hljs-string">docker</span>.<span class="hljs-string">com</span> -<span class="hljs-string">o</span> <span class="hljs-built_in">get-docker.sh</span>
-$ <span class="hljs-string">sudo</span> <span class="hljs-string">sh</span> <span class="hljs-built_in">get-docker.sh</span> <span class="hljs-built_in">--mirror</span> <span class="hljs-string">Aliyun</span>
-<span class="hljs-comment"># $ sudo sh get-docker.sh --mirror AzureChinaCloud</span></code></pre></div>
-<p>执行这个命令后，脚本就会自动的将一切准备工作做好，并且把 Docker 的稳定(stable)版本安装在系统中。<br />
-启动 Docker</p>
-<div><pre class="hljs"><code><span class="hljs-variable">$</span> sudo systemctl enable docker
-<span class="hljs-variable">$</span> sudo systemctl <span class="hljs-built_in">start</span> docker</code></pre></div>
-<p>建立 docker 用户组<br />
-默认情况下，docker 命令会使用  与 Docker 引擎通讯。而只有 root 用户和 docker 组的用户才可以访问 Docker 引擎的 Unix socket。出于安全考虑，一般 Linux 系统上不会直接使用 root 用户。因此，更好地做法是将需要使用 docker 的用户加入 docker 用户组。<br />
-建立 docker 组：<br />
-<code>$ sudo groupadd docker</code><br />
-将当前用户加入 docker 组：<br />
-<code>$ sudo usermod -aG docker $USER</code><br />
-退出当前终端并重新登录，进行如下测试。<br />
-测试 Docker 是否安装正确</p>
-<div><pre class="hljs"><code>$ docker run <span class="hljs-comment">--rm hello-world</span>
-​
-Unable <span class="hljs-built_in">to</span> find image <span class="hljs-string">'hello-world:latest'</span> locally
-latest: Pulling <span class="hljs-built_in">from</span> library/hello-world
-b8dfde127a29: Pull complete
-Digest: sha256:<span class="hljs-number">308866</span>a43596e83578c7dfa15e27a73011bdd402185a84c5cd7f32a88b501a24
-Status: Downloaded newer image <span class="hljs-keyword">for</span> hello-world:latest
-​
-Hello <span class="hljs-built_in">from</span> Docker!
-This message shows that your installation appears <span class="hljs-built_in">to</span> be working correctly.
-​
-To generate this message, Docker took <span class="hljs-keyword">the</span> following steps:
- <span class="hljs-number">1.</span> The Docker client contacted <span class="hljs-keyword">the</span> Docker daemon.
- <span class="hljs-number">2.</span> The Docker daemon pulled <span class="hljs-keyword">the</span> <span class="hljs-string">"hello-world"</span> image <span class="hljs-built_in">from</span> <span class="hljs-keyword">the</span> Docker Hub.
-    (amd64)
- <span class="hljs-number">3.</span> The Docker daemon created <span class="hljs-keyword">a</span> <span class="hljs-built_in">new</span> container <span class="hljs-built_in">from</span> that image which runs <span class="hljs-keyword">the</span>
-    executable that produces <span class="hljs-keyword">the</span> output you are currently reading.
- <span class="hljs-number">4.</span> The Docker daemon streamed that output <span class="hljs-built_in">to</span> <span class="hljs-keyword">the</span> Docker client, which sent <span class="hljs-keyword">it</span>
-    <span class="hljs-built_in">to</span> your terminal.
-​
-To <span class="hljs-keyword">try</span> something more ambitious, you can run <span class="hljs-keyword">an</span> Ubuntu container <span class="hljs-keyword">with</span>:
- $ docker run -<span class="hljs-keyword">it</span> ubuntu bash
-​
-Share images, automate workflows, <span class="hljs-keyword">and</span> more <span class="hljs-keyword">with</span> <span class="hljs-keyword">a</span> free Docker ID:
- <span class="hljs-keyword">https</span>://hub.docker.com/
-​
-For more examples <span class="hljs-keyword">and</span> ideas, visit:
- <span class="hljs-keyword">https</span>://docs.docker.com/<span class="hljs-built_in">get</span>-started/</code></pre></div>
-<p>若能正常输出以上信息，则说明安装成功。<br />
-镜像加速<br />
-如果在使用过程中发现拉取 Docker 镜像十分缓慢，可以配置 Docker 。<br />
-添加内核参数<br />
-如果在 CentOS 使用 Docker 看到下面的这些警告信息：</p>
-<div><pre class="hljs"><code><span class="hljs-symbol">WARNING: </span>bridge-nf-call-iptables is disabled
-<span class="hljs-symbol">WARNING: </span>bridge-nf-call-ip6tables is disabled</code></pre></div>
-<p>请添加内核配置参数以启用这些功能。</p>
-<div><pre class="hljs"><code>$ sudo tee -<span class="hljs-selector-tag">a</span> /etc/sysctl<span class="hljs-selector-class">.conf</span> &lt;&lt;-EOF
-net<span class="hljs-selector-class">.bridge</span><span class="hljs-selector-class">.bridge-nf-call-ip6tables</span> = <span class="hljs-number">1</span>
-net<span class="hljs-selector-class">.bridge</span><span class="hljs-selector-class">.bridge-nf-call-iptables</span> = <span class="hljs-number">1</span>
-EOF</code></pre></div>
-<p>然后重新加载 sysctl.conf 即可<br />
-<code>$ sudo sysctl -p</code></p>
-]]></content:encoded>
-        </item>
-        <item>
-            <title><![CDATA[如何修改docker0网桥地址]]></title>
-            <guid>90fea9db360e45058218f13a6fc27016</guid>
-            <pubDate>Tue, 23 Jan 2024 09:06:20 GMT</pubDate>
-            <content:encoded><![CDATA[<p>第一步 删除原有配置：</p>
-<div><pre class="hljs"><code>sudo<span class="hljs-built_in"> service </span>docker stop
-sudo<span class="hljs-built_in"> ip </span>link <span class="hljs-built_in">set</span> dev docker0 down
-sudo brctl delbr docker0
-sudo iptables -t<span class="hljs-built_in"> nat </span>-F POSTROUTING</code></pre></div>
-<p>第二步 创建新的网桥：</p>
-<div><pre class="hljs"><code>sudo brctl addbr docker0
-sudo<span class="hljs-built_in"> ip </span>addr <span class="hljs-built_in">add</span> 192.168.200.1/24 dev docker0
-sudo<span class="hljs-built_in"> ip </span>link <span class="hljs-built_in">set</span> dev docker0 up</code></pre></div>
-<p>第三步 配置Docker的文件：<br />
-注意： 这里是 增加下面的配置</p>
-<div><pre class="hljs"><code>vi /etc/docker/daemon.json
-{
-<span class="hljs-meta">...</span> <span class="language-javascript"><span class="hljs-string">"bip"</span>: <span class="hljs-string">"192.168.200.1/24"</span>,</span>
-<span class="hljs-meta">...</span>
-}</code></pre></div>
-<p>第四步 重启主机：</p>
-<div><pre class="hljs"><code><span class="hljs-attribute">sudo reboot</span></code></pre></div>
 ]]></content:encoded>
         </item>
     </channel>

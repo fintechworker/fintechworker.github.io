@@ -67,33 +67,33 @@
             <li class="cont-req">
                 <a class="t1_pick"><img src="/_assets/images/header-img-1.jpg"/></a>
 				
-					<h3><a href="/article/011.docker-link.html" >011.docker --link容器互联</a></h3>
+					<h3><a href="/article/k8s-podpod.html" >k8s pod重启和pod内容器重启的区别对比</a></h3>
 
 				
             </li>
             <li class="cont-req">
                 <a class="t1_pick"><img src="/_assets/images/header-img-2.jpg"/></a>
 				
-					<h3><a href="/article/010.docker-save-export.html" >010.Docker save 和 export 命令的区别</a></h3>
+				<h3><a href="javascript:;">枫叶山</a></h3>
 				
             </li>
             <li class="cont-req">
                 <a class="t1_pick"><img src="/_assets/images/header-img-3.jpg"/></a>
-				
-					<h3><a href="/article/00032.linux-prompt_command.html" >Linux 系统精粹：深入解析 PROMPT_COMMAND 环境变量及其实用技巧-CSDN博客</a></h3>
+								
+				<h3><a href="javascript:;">大峡谷</a></h3>
 				
             </li>
             <li class="cont-req">
                 <a class="t1_pick"><img src="/_assets/images/header-img-4.jpg"/></a>
-				
-					<h3><a href="/article/cloudflare-vercel.html" >解决使用Cloudflare加速vercel“您的连接不是私密连接”问题解决</a></h3>
+					
+				<h3><a href="javascript:;">吊桥</a></h3>
 				
 				
             </li>
             <li class="cont-req">
                 <a class="t1_pick"><img src="/_assets/images/header-img-5.jpg"/></a>
-				
-					<h3><a href="/article/009.dockerfile.html" >Dockerfile指令详解</a></h3>
+					
+				<h3><a href="javascript:;">花朵</a></h3>
 				
 				
             </li>
@@ -108,55 +108,8 @@
                 <div class="title">关于</div>
                 <div class="ner" style="height:800px;">
                   欢迎访问我的个人博客！这是一个专注于分享自己在学习 IT 技术过程中所积累的见解和心得的在线平台。在这里，您将发现关于编程语言、操作系统、网络架构、数据库管理等各个领域的学习笔记和经验总结。我的目标是为所有对技术充满热情的人们提供一个交流和学习的空间，不论您是正在探索 IT 领域的新手，还是想要深入了解特定技术的专家，都能在这里找到有价值的内容。加入我们，与全球的技术爱好者一起成长，共同探索未来的科技世界！
+				 
                 </div>
-  <button onclick="loadImageAsync()">点击加载图片</button>
-				  <button onclick="javascript:window.open('http://picsum.photos/600/400', '_blank');">新窗口打开图片</button>
-
-    <div id="image-container"></div>
-
-    <script>
-        async function loadImageAsync() {
-            const imageUrl = 'http://picsum.photos/600/400'; // 替换为你想请求的图片 URL
-            const container = document.getElementById('image-container');
-
-            // 清空之前的内容
-            container.innerHTML = '<p>正在加载图片...</p>';
-
-            try {
-                // 异步请求图片资源
-                const response = await fetch(imageUrl);
-                if (!response.ok) throw new Error(`HTTP 错误! 状态: ${response.status}`);
-
-                // 获取二进制数据
-                const blob = await response.blob();
-
-                // 创建对象 URL
-                const imgUrl = URL.createObjectURL(blob);
-
-                // 创建 img 元素
-                const img = new Image();
-                img.src = imgUrl;
-
-                // 加载完成后插入页面
-                img.onload = () => {
-                    container.innerHTML = ''; // 清除“加载中”
-                    container.appendChild(img);
-                    console.log('✅ 图片异步加载成功');
-                    // 可选：释放内存
-                    URL.revokeObjectURL(imgUrl);
-                };
-
-                img.onerror = () => {
-                    container.innerHTML = '<p>❌ 图片加载失败</p>';
-                    console.error('图片加载失败');
-                };
-
-            } catch (error) {
-                container.innerHTML = `<p>❌ 请求失败: ${error.message}</p>`;
-                console.error('请求图片失败:', error);
-            }
-        }
-    </script>
                 <div class="label"> 转载请注明出处！--- IT民工 </div>
                 
             </div>           
@@ -243,14 +196,5 @@
 </div>
 
 
-
 </body>
 </html>
-
-
-
-
-
-
-
-

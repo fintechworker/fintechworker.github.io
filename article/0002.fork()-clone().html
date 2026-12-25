@@ -1,0 +1,448 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<!-- head--->
+    
+	<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no, minimum-scale=1.0, maximum-scale=1.0"/>
+    <meta charset="UTF-8">
+	<meta name="keywords" content="IT,Linux,Docker,K8S,网络, Java, Python, XHTML, JavaScript">
+	<meta name="keywords" content="IT民工,IT Worker">
+	<meta name="description" content="IT技术分享">
+    <!-- libs css-->
+    <link rel="stylesheet" href="/_assets/css/bootstrap.css">
+    <link rel="stylesheet" href="/_assets/css/tool.css">
+    <!-- libs js -->
+    <script src="/_assets/js/jquery-1.8.2.min.js"></script>
+    <script src="/_assets/js/jquery.ba-hashchange.js"></script>
+    <!--<script src="/_assets/js/onePage.js"></script>-->
+    <script src="/_assets/js/tool.js"></script>
+    <script src="/_assets/js/base.js"></script>
+    <!-- style -->
+    <link rel="stylesheet" href="/_assets/style.css">
+    <link rel="stylesheet" href="/_assets/css/media.css">
+	<meta name="keywords" content="0002.fork()和 clone() 对比">
+    <title>0002.fork()和 clone() 对比-IT民工</title>
+<link rel="stylesheet" href="/_markdown_plugin_assets/highlight.js/atom-one-light.css" /></head>
+<body>
+<!-- 头部 -->
+<div class="header">
+    <div class="container header-all phone">
+        <div class="logo"><a href="/index.html"><img src="/_assets/images/logo.png"/></a></div>
+        <div class="phone-show" id="phone-show">
+            <div></div>
+            <div></div>
+            <div></div>
+        </div>
+        <ul class="nav" id="header-nav">
+		
+		
+		
+          <li><a href="/index.html"><i class="iconfont">&#xe6cb;</i>首页</a></li>
+        
+		
+          <li><a href="/archives.html"><i class="iconfont">&#xe690;</i>归档</a></li>
+        
+		
+          <li><a href="/about.html"><i class="iconfont">&#xe69e;</i>关于</a></li>
+        
+		 
+		
+          <li><a href="/rss.xml"><i class="iconfont">&#xe6cb;</i>RSS</a></li>
+          
+	           
+        </ul>
+    </div>
+</div>
+<t></t>
+
+<!-- 内容 -->
+<div class="content container" data-content>
+    <!-- 一级 -->
+					
+    <ul class="list row bj-white" id="list-1">
+        <li class="title">
+            <i class="iconfont c-hong">&#xe940;</i>热门推介<label>欢迎访问IT民工的网站！</label>
+        </li>
+        <div>
+            <li class="cont-req">
+                <a class="t1_pick"><img src="/_assets/images/header-img-1.jpg"/></a>
+				
+					<h3><a href="/article/k8s-podpod.html" >k8s pod重启和pod内容器重启的区别对比</a></h3>
+
+				
+            </li>
+            <li class="cont-req">
+                <a class="t1_pick"><img src="/_assets/images/header-img-2.jpg"/></a>
+				
+				<h3><a href="javascript:;">枫叶山</a></h3>
+				
+            </li>
+            <li class="cont-req">
+                <a class="t1_pick"><img src="/_assets/images/header-img-3.jpg"/></a>
+								
+				<h3><a href="javascript:;">大峡谷</a></h3>
+				
+            </li>
+            <li class="cont-req">
+                <a class="t1_pick"><img src="/_assets/images/header-img-4.jpg"/></a>
+					
+				<h3><a href="javascript:;">吊桥</a></h3>
+				
+				
+            </li>
+            <li class="cont-req">
+                <a class="t1_pick"><img src="/_assets/images/header-img-5.jpg"/></a>
+					
+				<h3><a href="javascript:;">花朵</a></h3>
+				
+				
+            </li>
+        </div>
+    </ul>
+    <!-- 二级 -->
+    <div class="love2" >
+
+        <div class="left">
+            <!-- 文章主体 -->
+            <div class="contents">
+                <div class="title">0002.fork()和 clone() 对比</div>
+                <div class="title_t">时间：2025-10-10 17:29丨编辑：<a href="/index.html">IT民工</a></div>
+                <div class="ner">
+                  <p><code>fork()</code> 和 <code>clone()</code> 是 Linux 中用于创建新进程或线程的系统调用，但它们的设计目标、资源管理和使用场景有显著区别。以下是两者的详细对比：</p>
+<hr />
+<h3 id="1-基本定义与功能"><strong>1. 基本定义与功能</strong></h3>
+<h4 id="fork"><strong><code>fork()</code></strong></h4>
+<ul>
+<li><strong>功能</strong>：创建一个与父进程几乎完全相同的子进程。
+<ul>
+<li>子进程复制父进程的地址空间（通过写时复制技术）、文件描述符、信号处理函数等。</li>
+<li>子进程从 <code>fork()</code> 调用后的下一条指令开始执行。</li>
+</ul>
+</li>
+<li><strong>典型用途</strong>：传统 UNIX 进程模型中，用于创建独立的子进程（如运行新程序、并发任务）。</li>
+</ul>
+<h4 id="clone"><strong><code>clone()</code></strong></h4>
+<ul>
+<li><strong>功能</strong>：更底层、更灵活的进程/线程创建机制。
+<ul>
+<li>允许通过参数标志（flags）控制父子进程之间共享的资源（如地址空间、文件描述符、信号处理等）。</li>
+<li>可以创建进程或线程（取决于共享的资源）。</li>
+</ul>
+</li>
+<li><strong>典型用途</strong>：创建线程（如 POSIX 线程库 <code>pthread</code> 的底层实现）、轻量级进程（如 Nginx 的 worker 进程）。</li>
+</ul>
+<hr />
+<h3 id="2-资源管理与共享"><strong>2. 资源管理与共享</strong></h3>
+<h4 id="fork-2"><strong><code>fork()</code></strong></h4>
+<ul>
+<li><strong>资源复制</strong>：
+<ul>
+<li>使用 <strong>写时复制（Copy-on-Write, COW）</strong>：父子进程共享物理内存页，直到其中一个进程尝试修改数据时才复制页。</li>
+<li>默认情况下，父子进程的资源（如地址空间、文件描述符）是独立的。</li>
+</ul>
+</li>
+<li><strong>限制</strong>：无法自定义共享的资源，只能完全复制或完全独立。</li>
+</ul>
+<h4 id="clone-2"><strong><code>clone()</code></strong></h4>
+<ul>
+<li><strong>资源控制</strong>：
+<ul>
+<li>通过传递 <strong>参数标志（flags）</strong> 指定共享的资源，例如：
+<ul>
+<li><code>CLONE_VM</code>：共享地址空间（类似线程）。</li>
+<li><code>CLONE_FS</code>：共享文件系统信息（当前目录、umask）。</li>
+<li><code>CLONE_FILES</code>：共享文件描述符表。</li>
+<li><code>CLONE_SIGHAND</code>：共享信号处理函数。</li>
+<li><code>CLONE_THREAD</code>：加入父进程的线程组（用于创建线程）。</li>
+</ul>
+</li>
+<li>灵活控制父子进程的隔离程度。</li>
+</ul>
+</li>
+<li><strong>优势</strong>：可以创建轻量级的线程（共享资源）或完全独立的进程（不共享资源）。</li>
+</ul>
+<hr />
+<h3 id="3-实现与调用关系"><strong>3. 实现与调用关系</strong></h3>
+<ul>
+<li><strong><code>fork()</code> 的底层实现</strong>：
+<ul>
+<li>实际上是 <code>clone()</code> 的封装，调用时传递特定的参数标志：<div><pre class="hljs"><code>clone(SIGCHLD, <span class="hljs-number">0</span>); <span class="hljs-comment">// 父子进程完全独立</span></code></pre></div>
+</li>
+<li>等效于创建一个完全复制父进程资源的子进程。</li>
+</ul>
+</li>
+<li><strong><code>vfork()</code> 的实现</strong>：
+<ul>
+<li>也是 <code>clone()</code> 的封装，调用时传递：<div><pre class="hljs"><code>clone(CLONE_VFORK | CLONE_VM | SIGCHLD, <span class="hljs-number">0</span>);</code></pre></div>
+</li>
+<li>子进程共享父进程的地址空间，且父进程会被阻塞，直到子进程调用 <code>exec()</code> 或退出。</li>
+</ul>
+</li>
+</ul>
+<hr />
+<h3 id="4-使用场景"><strong>4. 使用场景</strong></h3>
+<h4 id="fork-的典型场景"><strong><code>fork()</code> 的典型场景</strong></h4>
+<ol>
+<li><strong>运行新程序</strong>：<code>fork()</code> 后调用 <code>exec()</code> 替换子进程的地址空间。<div><pre class="hljs"><code><span class="hljs-type">pid_t</span> pid = fork();
+<span class="hljs-keyword">if</span> (pid == <span class="hljs-number">0</span>) {
+    execl(<span class="hljs-string">"/bin/ls"</span>, <span class="hljs-string">"ls"</span>, <span class="hljs-literal">NULL</span>); <span class="hljs-comment">// 子进程运行新程序</span>
+}</code></pre></div>
+</li>
+<li><strong>并发任务</strong>：父进程和子进程并行执行不同任务。</li>
+<li><strong>服务器模型</strong>：父进程监听请求，子进程处理每个客户端连接。</li>
+</ol>
+<h4 id="clone-的典型场景"><strong><code>clone()</code> 的典型场景</strong></h4>
+<ol>
+<li><strong>线程创建</strong>：通过共享资源（如 <code>CLONE_VM</code>、<code>CLONE_FILES</code>）创建线程。<div><pre class="hljs"><code>clone(main_function, <span class="hljs-built_in">stack</span>, CLONE_VM | CLONE_THREAD | CLONE_SIGHAND, <span class="hljs-literal">NULL</span>);</code></pre></div>
+</li>
+<li><strong>轻量级进程</strong>：需要部分共享资源的场景（如协程、Nginx 的 worker 进程）。</li>
+<li><strong>内核级线程</strong>：内核线程（无用户地址空间）通过 <code>clone()</code> 创建。</li>
+</ol>
+<hr />
+<h3 id="5-性能与开销"><strong>5. 性能与开销</strong></h3>
+<ul>
+<li><strong><code>fork()</code> 的开销</strong>：
+<ul>
+<li>写时复制减少了初始复制的开销，但完全复制的资源（如文件描述符表）仍然需要一定开销。</li>
+<li>适合需要完全独立的进程场景。</li>
+</ul>
+</li>
+<li><strong><code>clone()</code> 的开销</strong>：
+<ul>
+<li>通过共享资源显著降低内存和 CPU 开销，但需要显式管理共享的复杂性。</li>
+<li>更适合需要并发但资源隔离要求较低的场景（如多线程）。</li>
+</ul>
+</li>
+</ul>
+<hr />
+<h3 id="6-内核视角进程与线程的模糊化"><strong>6. 内核视角：进程与线程的模糊化</strong></h3>
+<ul>
+<li><strong>Linux 的统一任务模型</strong>：
+<ul>
+<li>Linux 不区分进程和线程，统称为 <strong>任务（task）</strong>。</li>
+<li>通过 <code>clone()</code> 的参数标志控制任务的隔离程度。</li>
+<li>例如：
+<ul>
+<li>完全独立的任务（<code>fork()</code>）：等价于传统进程。</li>
+<li>共享地址空间的任务（<code>CLONE_VM</code>）：等价于线程。</li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+<hr />
+<h3 id="7-示例对比"><strong>7. 示例对比</strong></h3>
+<h4 id="fork-示例"><strong><code>fork()</code> 示例</strong></h4>
+<div><pre class="hljs"><code><span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;unistd.h&gt;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;stdio.h&gt;</span></span>
+
+<span class="hljs-type">int</span> <span class="hljs-title function_">main</span><span class="hljs-params">()</span> {
+    <span class="hljs-type">pid_t</span> pid = fork();
+    <span class="hljs-keyword">if</span> (pid == <span class="hljs-number">0</span>) {
+        <span class="hljs-built_in">printf</span>(<span class="hljs-string">"Child process: PID=%d\n"</span>, getpid());
+    } <span class="hljs-keyword">else</span> {
+        <span class="hljs-built_in">printf</span>(<span class="hljs-string">"Parent process: PID=%d, Child PID=%d\n"</span>, getpid(), pid);
+    }
+    <span class="hljs-keyword">return</span> <span class="hljs-number">0</span>;
+}</code></pre></div>
+<h4 id="clone-示例"><strong><code>clone()</code> 示例</strong></h4>
+<div><pre class="hljs"><code><span class="hljs-meta">#<span class="hljs-keyword">define</span> _GNU_SOURCE</span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;sched.h&gt;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;stdio.h&gt;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;stdlib.h&gt;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;unistd.h&gt;</span></span>
+
+<span class="hljs-meta">#<span class="hljs-keyword">define</span> STACK_SIZE (1024 * 1024)</span>
+
+<span class="hljs-type">int</span> <span class="hljs-title function_">child_func</span><span class="hljs-params">(<span class="hljs-type">void</span>* arg)</span> {
+    <span class="hljs-built_in">printf</span>(<span class="hljs-string">"Child thread: PID=%d\n"</span>, getpid());
+    <span class="hljs-keyword">return</span> <span class="hljs-number">0</span>;
+}
+
+<span class="hljs-type">int</span> <span class="hljs-title function_">main</span><span class="hljs-params">()</span> {
+    <span class="hljs-type">void</span>* <span class="hljs-built_in">stack</span> = <span class="hljs-built_in">malloc</span>(STACK_SIZE);
+    <span class="hljs-type">pid_t</span> pid = clone(child_func, <span class="hljs-built_in">stack</span> + STACK_SIZE, CLONE_VM | CLONE_THREAD, <span class="hljs-literal">NULL</span>);
+    <span class="hljs-keyword">if</span> (pid == <span class="hljs-number">0</span>) {
+        <span class="hljs-comment">// 子线程退出</span>
+        <span class="hljs-built_in">exit</span>(<span class="hljs-number">0</span>);
+    }
+    <span class="hljs-built_in">printf</span>(<span class="hljs-string">"Parent process: PID=%d, Child TID=%d\n"</span>, getpid(), pid);
+    <span class="hljs-built_in">free</span>(<span class="hljs-built_in">stack</span>);
+    <span class="hljs-keyword">return</span> <span class="hljs-number">0</span>;
+}</code></pre></div>
+<hr />
+<h3 id="8-总结对比表"><strong>8. 总结对比表</strong></h3>
+<table>
+<thead>
+<tr>
+<th><strong>特性</strong></th>
+<th><strong><code>fork()</code></strong></th>
+<th><strong><code>clone()</code></strong></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>资源管理</strong></td>
+<td>完全复制（写时复制）</td>
+<td>可定制共享（通过 flags 控制）</td>
+</tr>
+<tr>
+<td><strong>默认行为</strong></td>
+<td>创建完全独立的子进程</td>
+<td>需要显式指定共享资源</td>
+</tr>
+<tr>
+<td><strong>典型用途</strong></td>
+<td>创建独立进程、运行新程序</td>
+<td>创建线程、轻量级进程、内核线程</td>
+</tr>
+<tr>
+<td><strong>性能开销</strong></td>
+<td>相对较高（需复制资源）</td>
+<td>可显著降低开销（共享资源）</td>
+</tr>
+<tr>
+<td><strong>内核实现</strong></td>
+<td>封装自 <code>clone()</code></td>
+<td>内核原生支持，更底层</td>
+</tr>
+<tr>
+<td><strong>是否支持线程</strong></td>
+<td>否（需配合 <code>exec()</code>）</td>
+<td>是（通过共享资源标志）</td>
+</tr>
+<tr>
+<td><strong>父子进程关系</strong></td>
+<td>独立进程</td>
+<td>可为线程或独立进程</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h3 id="9-选择建议"><strong>9. 选择建议</strong></h3>
+<ul>
+<li><strong>使用 <code>fork()</code></strong>：
+<ul>
+<li>需要完全独立的进程（如运行新程序、传统服务器模型）。</li>
+<li>不需要精细控制资源共享。</li>
+</ul>
+</li>
+<li><strong>使用 <code>clone()</code></strong>：
+<ul>
+<li>需要创建线程或多线程应用（如 POSIX 线程库底层实现）。</li>
+<li>需要自定义父子进程的资源共享（如共享内存、文件描述符）。</li>
+<li>需要轻量级进程（如 Nginx 的 worker 进程）。</li>
+</ul>
+</li>
+</ul>
+<hr />
+<h3 id="10-补充说明"><strong>10. 补充说明</strong></h3>
+<ul>
+<li><strong><code>vfork()</code> 的特殊性</strong>：
+<ul>
+<li><code>vfork()</code> 是 <code>fork()</code> 的变种，但子进程与父进程共享地址空间，且父进程被阻塞，直到子进程调用 <code>exec()</code> 或退出。</li>
+<li>已逐渐被 <code>clone()</code> 取代，因为 <code>clone()</code> 提供了更灵活的共享控制。</li>
+</ul>
+</li>
+<li><strong>POSIX 线程（<code>pthread</code>）</strong>：
+<ul>
+<li><code>pthread_create()</code> 底层通过 <code>clone()</code> 实现，共享地址空间、文件描述符等资源。</li>
+</ul>
+</li>
+</ul>
+<hr />
+<p>通过理解 <code>fork()</code> 和 <code>clone()</code> 的区别，可以更高效地设计 Linux 程序的并发模型，并根据需求选择合适的系统调用。</p>
+
+                </div>
+				<div style="padding:15px;">
+				   <a href="javascript:;">
+						</a>
+				</div>
+                <div class="label"> 转载请注明出处！--- IT民工 </div>
+               
+            </div>           
+        </div>
+	<!----侧边栏 --->
+	        <div class="right" id="list-right">
+            <!-- 关于我 -->
+            <div class="thisMe">
+                <div class="touPick">
+				<img src="/_assets/images/aboutme.jpg" alt="图片走丢了" title="IT民工"></div>
+				<ul>
+                    <li><b style="font-size:20px;">IT民工</b></li>
+                </ul>
+				<br>
+                <ul>
+                    <li><a href="/index.html" style="text-decoration:none;" title="主页" class="iconfont">&#xe619;</a></li>
+                    <li><a target="_blank" href="mailto:dliangliang@cock.li" title="联系我" style="text-decoration:none;" class="iconfont">&#xe667;</a></li>
+                    <li><a href="/about.html" style="text-decoration:none;" title="关于我" class="iconfont">&#xe645;</a></li>
+                </ul>
+            </div>
+            <!-- 建站史 -->
+            <div class="ku">
+                <div class="title">建站史</div>
+                <div class="shus">
+                    <div class="line"></div>
+                    <div class="shus-cont">
+                        <a>Joplin</a><br>
+                        <a>MarkDown</a><br>
+                        <a>Pages Publisher</a><br>
+                        <a>GitHub Pages</a><br>
+                        <a>Cloudflare Pages</a><br>
+                        <a>Vercel Project</a><br>
+                        <a href="javascript:;" class="href-all">查看全部</a>
+                    </div>
+                </div>
+            </div>
+   
+            <!-- 标签云 -->
+            <div class="labels" id="labels">
+                <div class="title">标签云</div>
+                <a>打工狗</a>
+                <a>代码奴</a>
+                <a>金融嗜好</a>
+                <a>X瘾患者</a>
+                <a>偶尔撸B</a>
+                <a>精分患者</a>
+                <a>软肋不少</a>
+                <a>喜历史</a>
+            </div>
+            <!-- 友情链接 -->
+            <div class="ku">
+                <div class="title">左邻右舍</div>
+                <div class="neighbor">
+                    <a target="_blank" href="https://www.zhihu.com/people/economicsshare" title="知乎：巴甫洛夫的实验">知乎：巴甫洛夫的实验</a>
+                    <a target="_blank" href="https://space.bilibili.com/18059632" title="B站：巴甫洛夫的实验">B站：巴甫洛夫的实验</a>
+                    <a target="_blank" href="https://author.baidu.com/home?from=bjh_article&app_id=1790832269223398" title="百家号：巴甫洛夫的实验">百家号：巴甫洛夫的实验</a>                  
+                    <a target="_blank" href="https://fintechworker.20160808.xyz" title="IT民工 On Cloudflare">IT民工&nbsp;On&nbsp;Cloudflare</a>                  
+                    <a target="_blank" href="https://fintechworker.github.io" title="IT民工 On GitHub">IT民工&nbsp;On&nbsp;GitHub</a>                  
+                    <a target="_blank" href="https://fintechworker-github-io.vercel.app" title="IT民工 On Vercel">IT民工&nbsp;On&nbsp;Vercel</a>                  
+                
+				</div>
+            </div>
+			 <!-- 建站史 -->
+            <div class="ku" style="height:300px;">
+                <div class="title">有点懒啊！</div>
+                <div class="neighbor" >
+他有点懒啊！
+				</div>
+            </div>
+        </div>
+
+    </div>
+</div>
+<!-- 底部 -->
+<div class="footer">
+    Design by <a href="#">IT民工</a>
+    <br>&copy; <script> document.write(new Date().getFullYear()); </script> <a href="#">IT民工</a>
+</div>
+
+<!-- 侧边栏 -->
+
+<div class="ce">
+    <a class="ceL" href="#" title="返回顶部"><i class="iconfont top">&#xe65b;</i></a>
+</div>
+
+
+</body>
+</html>
