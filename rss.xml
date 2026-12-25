@@ -4,7 +4,7 @@
         <title></title>
         <link>undefined</link>
         <description>undefined</description>
-        <lastBuildDate>Fri, 25 Dec 2026 02:44:32 GMT</lastBuildDate>
+        <lastBuildDate>Fri, 25 Dec 2026 02:47:23 GMT</lastBuildDate>
         <docs>https://validator.w3.org/feed/docs/rss2.html</docs>
         <generator>Joplin Pages Publisher</generator>
         <item>
@@ -88,257 +88,122 @@
 ]]></content:encoded>
         </item>
         <item>
-            <title><![CDATA[0002.fork()和 clone() 对比]]></title>
-            <guid>1ded47379e274ca9846e0fae7fa937ca</guid>
-            <pubDate>Fri, 10 Oct 2025 09:29:36 GMT</pubDate>
-            <content:encoded><![CDATA[<p><code>fork()</code> 和 <code>clone()</code> 是 Linux 中用于创建新进程或线程的系统调用，但它们的设计目标、资源管理和使用场景有显著区别。以下是两者的详细对比：</p>
-<hr />
-<h3 id="1-基本定义与功能"><strong>1. 基本定义与功能</strong></h3>
-<h4 id="fork"><strong><code>fork()</code></strong></h4>
-<ul>
-<li><strong>功能</strong>：创建一个与父进程几乎完全相同的子进程。
-<ul>
-<li>子进程复制父进程的地址空间（通过写时复制技术）、文件描述符、信号处理函数等。</li>
-<li>子进程从 <code>fork()</code> 调用后的下一条指令开始执行。</li>
-</ul>
-</li>
-<li><strong>典型用途</strong>：传统 UNIX 进程模型中，用于创建独立的子进程（如运行新程序、并发任务）。</li>
-</ul>
-<h4 id="clone"><strong><code>clone()</code></strong></h4>
-<ul>
-<li><strong>功能</strong>：更底层、更灵活的进程/线程创建机制。
-<ul>
-<li>允许通过参数标志（flags）控制父子进程之间共享的资源（如地址空间、文件描述符、信号处理等）。</li>
-<li>可以创建进程或线程（取决于共享的资源）。</li>
-</ul>
-</li>
-<li><strong>典型用途</strong>：创建线程（如 POSIX 线程库 <code>pthread</code> 的底层实现）、轻量级进程（如 Nginx 的 worker 进程）。</li>
-</ul>
-<hr />
-<h3 id="2-资源管理与共享"><strong>2. 资源管理与共享</strong></h3>
-<h4 id="fork-2"><strong><code>fork()</code></strong></h4>
-<ul>
-<li><strong>资源复制</strong>：
-<ul>
-<li>使用 <strong>写时复制（Copy-on-Write, COW）</strong>：父子进程共享物理内存页，直到其中一个进程尝试修改数据时才复制页。</li>
-<li>默认情况下，父子进程的资源（如地址空间、文件描述符）是独立的。</li>
-</ul>
-</li>
-<li><strong>限制</strong>：无法自定义共享的资源，只能完全复制或完全独立。</li>
-</ul>
-<h4 id="clone-2"><strong><code>clone()</code></strong></h4>
-<ul>
-<li><strong>资源控制</strong>：
-<ul>
-<li>通过传递 <strong>参数标志（flags）</strong> 指定共享的资源，例如：
-<ul>
-<li><code>CLONE_VM</code>：共享地址空间（类似线程）。</li>
-<li><code>CLONE_FS</code>：共享文件系统信息（当前目录、umask）。</li>
-<li><code>CLONE_FILES</code>：共享文件描述符表。</li>
-<li><code>CLONE_SIGHAND</code>：共享信号处理函数。</li>
-<li><code>CLONE_THREAD</code>：加入父进程的线程组（用于创建线程）。</li>
-</ul>
-</li>
-<li>灵活控制父子进程的隔离程度。</li>
-</ul>
-</li>
-<li><strong>优势</strong>：可以创建轻量级的线程（共享资源）或完全独立的进程（不共享资源）。</li>
-</ul>
-<hr />
-<h3 id="3-实现与调用关系"><strong>3. 实现与调用关系</strong></h3>
-<ul>
-<li><strong><code>fork()</code> 的底层实现</strong>：
-<ul>
-<li>实际上是 <code>clone()</code> 的封装，调用时传递特定的参数标志：<div><pre class="hljs"><code>clone(SIGCHLD, <span class="hljs-number">0</span>); <span class="hljs-comment">// 父子进程完全独立</span></code></pre></div>
-</li>
-<li>等效于创建一个完全复制父进程资源的子进程。</li>
-</ul>
-</li>
-<li><strong><code>vfork()</code> 的实现</strong>：
-<ul>
-<li>也是 <code>clone()</code> 的封装，调用时传递：<div><pre class="hljs"><code>clone(CLONE_VFORK | CLONE_VM | SIGCHLD, <span class="hljs-number">0</span>);</code></pre></div>
-</li>
-<li>子进程共享父进程的地址空间，且父进程会被阻塞，直到子进程调用 <code>exec()</code> 或退出。</li>
-</ul>
-</li>
-</ul>
-<hr />
-<h3 id="4-使用场景"><strong>4. 使用场景</strong></h3>
-<h4 id="fork-的典型场景"><strong><code>fork()</code> 的典型场景</strong></h4>
+            <title><![CDATA[012.更改 Docker 的默认数据目录：解决部署空间不足问题-阿里云开发者社区]]></title>
+            <guid>d0f54c193097424ab1794ab9faf731aa</guid>
+            <pubDate>Wed, 11 Dec 2024 01:06:46 GMT</pubDate>
+            <content:encoded><![CDATA[<h2 id="docker-数据目录的重要性">Docker 数据目录的重要性</h2>
+<p>Docker 的默认数据目录存储了所有与容器相关的数据，包括：</p>
 <ol>
-<li><strong>运行新程序</strong>：<code>fork()</code> 后调用 <code>exec()</code> 替换子进程的地址空间。<div><pre class="hljs"><code><span class="hljs-type">pid_t</span> pid = fork();
-<span class="hljs-keyword">if</span> (pid == <span class="hljs-number">0</span>) {
-    execl(<span class="hljs-string">"/bin/ls"</span>, <span class="hljs-string">"ls"</span>, <span class="hljs-literal">NULL</span>); <span class="hljs-comment">// 子进程运行新程序</span>
-}</code></pre></div>
-</li>
-<li><strong>并发任务</strong>：父进程和子进程并行执行不同任务。</li>
-<li><strong>服务器模型</strong>：父进程监听请求，子进程处理每个客户端连接。</li>
+<li>容器的镜像（Images）</li>
+<li>容器的层（Layers）</li>
+<li>容器的数据卷（Volumes）</li>
+<li>容器的元数据（Metadata）</li>
 </ol>
-<h4 id="clone-的典型场景"><strong><code>clone()</code> 的典型场景</strong></h4>
+<p>这些数据对于 Docker 的运行至关重要，因此在更改默认数据目录时，需要特别小心，以避免数据丢失或服务中断。</p>
+<h2 id="前提条件">前提条件</h2>
+<p>在开始更改 Docker 的默认数据目录之前，需要确保以下前提条件：</p>
 <ol>
-<li><strong>线程创建</strong>：通过共享资源（如 <code>CLONE_VM</code>、<code>CLONE_FILES</code>）创建线程。<div><pre class="hljs"><code>clone(main_function, <span class="hljs-built_in">stack</span>, CLONE_VM | CLONE_THREAD | CLONE_SIGHAND, <span class="hljs-literal">NULL</span>);</code></pre></div>
-</li>
-<li><strong>轻量级进程</strong>：需要部分共享资源的场景（如协程、Nginx 的 worker 进程）。</li>
-<li><strong>内核级线程</strong>：内核线程（无用户地址空间）通过 <code>clone()</code> 创建。</li>
+<li>备份当前数据目录中的所有重要数据。</li>
+<li>确认新数据目录所在的磁盘有足够的存储空间。</li>
+<li>具备必要的系统管理员权限，以执行 Docker 服务的配置和重启操作。</li>
 </ol>
-<hr />
-<h3 id="5-性能与开销"><strong>5. 性能与开销</strong></h3>
-<ul>
-<li><strong><code>fork()</code> 的开销</strong>：
-<ul>
-<li>写时复制减少了初始复制的开销，但完全复制的资源（如文件描述符表）仍然需要一定开销。</li>
-<li>适合需要完全独立的进程场景。</li>
-</ul>
-</li>
-<li><strong><code>clone()</code> 的开销</strong>：
-<ul>
-<li>通过共享资源显著降低内存和 CPU 开销，但需要显式管理共享的复杂性。</li>
-<li>更适合需要并发但资源隔离要求较低的场景（如多线程）。</li>
-</ul>
-</li>
-</ul>
-<hr />
-<h3 id="6-内核视角进程与线程的模糊化"><strong>6. 内核视角：进程与线程的模糊化</strong></h3>
-<ul>
-<li><strong>Linux 的统一任务模型</strong>：
-<ul>
-<li>Linux 不区分进程和线程，统称为 <strong>任务（task）</strong>。</li>
-<li>通过 <code>clone()</code> 的参数标志控制任务的隔离程度。</li>
-<li>例如：
-<ul>
-<li>完全独立的任务（<code>fork()</code>）：等价于传统进程。</li>
-<li>共享地址空间的任务（<code>CLONE_VM</code>）：等价于线程。</li>
-</ul>
-</li>
-</ul>
-</li>
-</ul>
-<hr />
-<h3 id="7-示例对比"><strong>7. 示例对比</strong></h3>
-<h4 id="fork-示例"><strong><code>fork()</code> 示例</strong></h4>
-<div><pre class="hljs"><code><span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;unistd.h&gt;</span></span>
-<span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;stdio.h&gt;</span></span>
-
-<span class="hljs-type">int</span> <span class="hljs-title function_">main</span><span class="hljs-params">()</span> {
-    <span class="hljs-type">pid_t</span> pid = fork();
-    <span class="hljs-keyword">if</span> (pid == <span class="hljs-number">0</span>) {
-        <span class="hljs-built_in">printf</span>(<span class="hljs-string">"Child process: PID=%d\n"</span>, getpid());
-    } <span class="hljs-keyword">else</span> {
-        <span class="hljs-built_in">printf</span>(<span class="hljs-string">"Parent process: PID=%d, Child PID=%d\n"</span>, getpid(), pid);
-    }
-    <span class="hljs-keyword">return</span> <span class="hljs-number">0</span>;
-}</code></pre></div>
-<h4 id="clone-示例"><strong><code>clone()</code> 示例</strong></h4>
-<div><pre class="hljs"><code><span class="hljs-meta">#<span class="hljs-keyword">define</span> _GNU_SOURCE</span>
-<span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;sched.h&gt;</span></span>
-<span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;stdio.h&gt;</span></span>
-<span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;stdlib.h&gt;</span></span>
-<span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;unistd.h&gt;</span></span>
-
-<span class="hljs-meta">#<span class="hljs-keyword">define</span> STACK_SIZE (1024 * 1024)</span>
-
-<span class="hljs-type">int</span> <span class="hljs-title function_">child_func</span><span class="hljs-params">(<span class="hljs-type">void</span>* arg)</span> {
-    <span class="hljs-built_in">printf</span>(<span class="hljs-string">"Child thread: PID=%d\n"</span>, getpid());
-    <span class="hljs-keyword">return</span> <span class="hljs-number">0</span>;
-}
-
-<span class="hljs-type">int</span> <span class="hljs-title function_">main</span><span class="hljs-params">()</span> {
-    <span class="hljs-type">void</span>* <span class="hljs-built_in">stack</span> = <span class="hljs-built_in">malloc</span>(STACK_SIZE);
-    <span class="hljs-type">pid_t</span> pid = clone(child_func, <span class="hljs-built_in">stack</span> + STACK_SIZE, CLONE_VM | CLONE_THREAD, <span class="hljs-literal">NULL</span>);
-    <span class="hljs-keyword">if</span> (pid == <span class="hljs-number">0</span>) {
-        <span class="hljs-comment">// 子线程退出</span>
-        <span class="hljs-built_in">exit</span>(<span class="hljs-number">0</span>);
-    }
-    <span class="hljs-built_in">printf</span>(<span class="hljs-string">"Parent process: PID=%d, Child TID=%d\n"</span>, getpid(), pid);
-    <span class="hljs-built_in">free</span>(<span class="hljs-built_in">stack</span>);
-    <span class="hljs-keyword">return</span> <span class="hljs-number">0</span>;
-}</code></pre></div>
-<hr />
-<h3 id="8-总结对比表"><strong>8. 总结对比表</strong></h3>
-<table>
-<thead>
-<tr>
-<th><strong>特性</strong></th>
-<th><strong><code>fork()</code></strong></th>
-<th><strong><code>clone()</code></strong></th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td><strong>资源管理</strong></td>
-<td>完全复制（写时复制）</td>
-<td>可定制共享（通过 flags 控制）</td>
-</tr>
-<tr>
-<td><strong>默认行为</strong></td>
-<td>创建完全独立的子进程</td>
-<td>需要显式指定共享资源</td>
-</tr>
-<tr>
-<td><strong>典型用途</strong></td>
-<td>创建独立进程、运行新程序</td>
-<td>创建线程、轻量级进程、内核线程</td>
-</tr>
-<tr>
-<td><strong>性能开销</strong></td>
-<td>相对较高（需复制资源）</td>
-<td>可显著降低开销（共享资源）</td>
-</tr>
-<tr>
-<td><strong>内核实现</strong></td>
-<td>封装自 <code>clone()</code></td>
-<td>内核原生支持，更底层</td>
-</tr>
-<tr>
-<td><strong>是否支持线程</strong></td>
-<td>否（需配合 <code>exec()</code>）</td>
-<td>是（通过共享资源标志）</td>
-</tr>
-<tr>
-<td><strong>父子进程关系</strong></td>
-<td>独立进程</td>
-<td>可为线程或独立进程</td>
-</tr>
-</tbody>
-</table>
-<hr />
-<h3 id="9-选择建议"><strong>9. 选择建议</strong></h3>
-<ul>
-<li><strong>使用 <code>fork()</code></strong>：
-<ul>
-<li>需要完全独立的进程（如运行新程序、传统服务器模型）。</li>
-<li>不需要精细控制资源共享。</li>
-</ul>
-</li>
-<li><strong>使用 <code>clone()</code></strong>：
-<ul>
-<li>需要创建线程或多线程应用（如 POSIX 线程库底层实现）。</li>
-<li>需要自定义父子进程的资源共享（如共享内存、文件描述符）。</li>
-<li>需要轻量级进程（如 Nginx 的 worker 进程）。</li>
-</ul>
-</li>
-</ul>
-<hr />
-<h3 id="10-补充说明"><strong>10. 补充说明</strong></h3>
-<ul>
-<li><strong><code>vfork()</code> 的特殊性</strong>：
-<ul>
-<li><code>vfork()</code> 是 <code>fork()</code> 的变种，但子进程与父进程共享地址空间，且父进程被阻塞，直到子进程调用 <code>exec()</code> 或退出。</li>
-<li>已逐渐被 <code>clone()</code> 取代，因为 <code>clone()</code> 提供了更灵活的共享控制。</li>
-</ul>
-</li>
-<li><strong>POSIX 线程（<code>pthread</code>）</strong>：
-<ul>
-<li><code>pthread_create()</code> 底层通过 <code>clone()</code> 实现，共享地址空间、文件描述符等资源。</li>
-</ul>
-</li>
-</ul>
-<hr />
-<p>通过理解 <code>fork()</code> 和 <code>clone()</code> 的区别，可以更高效地设计 Linux 程序的并发模型，并根据需求选择合适的系统调用。</p>
+<h2 id="步骤概述">步骤概述</h2>
+<p>更改 Docker 默认数据目录的步骤如下：</p>
+<ol>
+<li>停止 Docker 服务</li>
+<li>备份和迁移现有数据</li>
+<li>修改 Docker 配置文件</li>
+<li>重启 Docker 服务</li>
+<li>验证新数据目录的使用情况</li>
+</ol>
+<p>接下来，我们将详细介绍每个步骤。</p>
+<h2 id="详细步骤">详细步骤</h2>
+<h3 id="1-停止-docker-服务">1. 停止 Docker 服务</h3>
+<p>在更改 Docker 数据目录之前，必须先停止 Docker 服务。这可以防止在迁移数据过程中发生数据损坏。</p>
+<p>使用以下命令停止 Docker 服务：</p>
+<div><pre class="hljs"><code>sudo systemctl stop docker</code></pre></div>
+<p>或者，如果你的系统使用的是 <code>service</code> 命令，可以使用：</p>
+<div><pre class="hljs"><code>sudo service docker stop</code></pre></div>
+<h3 id="2-备份和迁移现有数据">2. 备份和迁移现有数据</h3>
+<p>为了避免数据丢失，我们首先需要备份当前的 Docker 数据目录。假设默认数据目录为 <code>/var/lib/docker</code>，我们可以使用 <code>rsync</code> 命令将其备份到新的数据目录（例如 <code>/mnt/docker-data</code>）。</p>
+<p>创建新数据目录：</p>
+<div><pre class="hljs"><code>sudo mkdir -p <span class="hljs-regexp">/mnt/</span>docker-data</code></pre></div>
+<p>使用 <code>rsync</code> 备份数据：</p>
+<div><pre class="hljs"><code>sudo rsync -aP <span class="hljs-regexp">/var/</span>lib<span class="hljs-regexp">/docker/</span> <span class="hljs-regexp">/mnt/</span>docker-data/</code></pre></div>
+<p>这将会递归地将 <code>/var/lib/docker</code> 目录中的所有文件和子目录复制到 <code>/mnt/docker-data</code>，同时保留文件权限和时间戳。</p>
+<h3 id="3-修改-docker-配置文件">3. 修改 Docker 配置文件</h3>
+<p>Docker 的默认数据目录是在 Docker 配置文件中指定的。我们需要修改这个配置文件以使用新的数据目录。Docker 的配置文件通常位于 <code>/etc/docker/daemon.json</code>。如果该文件不存在，可以创建它。</p>
+<p>打开或创建 <code>daemon.json</code> 文件：</p>
+<div><pre class="hljs"><code>sudo nano <span class="hljs-regexp">/etc/</span>docker/daemon.json</code></pre></div>
+<p>在文件中添加或修改以下内容：</p>
+<p><img src="/_resources/ab1d7b0a597e415e9e7d2bc5e79e766c.webp" /></p>
+<div><pre class="hljs"><code><span class="hljs-punctuation">{</span>
+   
+   
+  <span class="hljs-attr">"data-root"</span><span class="hljs-punctuation">:</span> <span class="hljs-string">"/mnt/docker-data"</span>
+<span class="hljs-punctuation">}</span></code></pre></div>
+<p>保存并关闭文件。</p>
+<h3 id="4-重启-docker-服务">4. 重启 Docker 服务</h3>
+<p>在修改完配置文件后，我们需要重启 Docker 服务以使更改生效。</p>
+<p>使用以下命令重启 Docker 服务：</p>
+<div><pre class="hljs"><code>sudo systemctl <span class="hljs-literal">start</span> docker</code></pre></div>
+<p>或者，如果你的系统使用的是 <code>service</code> 命令，可以使用：</p>
+<div><pre class="hljs"><code>sudo service docker <span class="hljs-literal">start</span></code></pre></div>
+<h3 id="5-验证新数据目录的使用情况">5. 验证新数据目录的使用情况</h3>
+<p>重启 Docker 服务后，我们需要验证 Docker 是否正确使用了新的数据目录。可以通过以下几种方式进行验证：</p>
+<h4 id="检查-docker-服务状态">检查 Docker 服务状态</h4>
+<p>使用以下命令检查 Docker 服务的状态：</p>
+<div><pre class="hljs"><code><span class="hljs-attribute">sudo systemctl status docker</span></code></pre></div>
+<p><img src="/_resources/1eb9bd4f38024d2aba81ee3531c2b52f.webp" /></p>
+<p>输出应显示 Docker 服务正在运行且没有错误。</p>
+<h4 id="检查-docker-数据目录">检查 Docker 数据目录</h4>
+<p>运行一个新的容器并检查数据目录：</p>
+<div><pre class="hljs"><code>sudo docker <span class="hljs-built_in">run</span> hello-world</code></pre></div>
+<p>然后检查新数据目录中的文件是否有所变化：</p>
+<div><pre class="hljs"><code>sudo ls <span class="hljs-regexp">/mnt/</span>docker-data</code></pre></div>
+<p>你应该能够看到新生成的文件和目录，例如 <code>containers</code>、<code>image</code>、<code>volumes</code> 等。</p>
+<h2 id="其他注意事项">其他注意事项</h2>
+<h3 id="权限问题">权限问题</h3>
+<p>确保新的数据目录具有正确的权限，以便 Docker 服务能够访问和写入数据。通常情况下，数据目录的权限应与原目录一致。可以使用以下命令设置权限：</p>
+<div><pre class="hljs"><code>sudo chown -R root:root <span class="hljs-regexp">/mnt/</span>docker-data
+sudo chmod -R <span class="hljs-number">755</span> <span class="hljs-regexp">/mnt/</span>docker-data</code></pre></div>
+<h3 id="自动挂载新数据目录">自动挂载新数据目录</h3>
+<p>如果新的数据目录位于单独的磁盘或分区上，建议将其添加到 <code>/etc/fstab</code> 文件中，以便在系统启动时自动挂载。编辑 <code>/etc/fstab</code> 文件：</p>
+<div><pre class="hljs"><code>sudo nano <span class="hljs-regexp">/etc/</span>fstab</code></pre></div>
+<p>添加类似以下的条目：</p>
+<div><pre class="hljs"><code><span class="hljs-regexp">/dev/</span>sdXn <span class="hljs-regexp">/mnt/</span>docker-data ext4 defaults <span class="hljs-number">0</span> <span class="hljs-number">2</span></code></pre></div>
+<p>请根据实际情况更改设备名称 <code>/dev/sdXn</code> 和文件系统类型 <code>ext4</code>。</p>
+<h3 id="升级-docker-版本">升级 Docker 版本</h3>
+<p>在更改数据目录时，确保你的 Docker 版本是最新的。较新的版本通常包含性能改进和错误修复，有助于避免潜在的问题。使用以下命令更新 Docker：</p>
+<div><pre class="hljs"><code>sudo apt-<span class="hljs-built_in">get</span> <span class="hljs-keyword">update</span>
+sudo apt-<span class="hljs-built_in">get</span> install docker-<span class="hljs-keyword">ce</span> docker-<span class="hljs-keyword">ce</span>-cli containerd.io</code></pre></div>
+<p>对于基于 <code>yum</code> 的系统，可以使用：</p>
+<div><pre class="hljs"><code>sudo yum <span class="hljs-keyword">update</span>
+sudo yum install docker-<span class="hljs-keyword">ce</span> docker-<span class="hljs-keyword">ce</span>-cli containerd.io</code></pre></div>
+<h3 id="日志管理">日志管理</h3>
+<p>Docker 容器的日志文件也可能占用大量存储空间。建议定期清理或设置日志轮转策略，以避免日志文件占满磁盘。可以在 <code>daemon.json</code> 文件中添加日志选项：</p>
+<div><pre class="hljs"><code><span class="hljs-punctuation">{</span>
+   
+   
+  <span class="hljs-attr">"data-root"</span><span class="hljs-punctuation">:</span> <span class="hljs-string">"/mnt/docker-data"</span><span class="hljs-punctuation">,</span>
+  <span class="hljs-attr">"log-driver"</span><span class="hljs-punctuation">:</span> <span class="hljs-string">"json-file"</span><span class="hljs-punctuation">,</span>
+  <span class="hljs-attr">"log-opts"</span><span class="hljs-punctuation">:</span> <span class="hljs-punctuation">{</span>
+   
+   
+    <span class="hljs-attr">"max-size"</span><span class="hljs-punctuation">:</span> <span class="hljs-string">"10m"</span><span class="hljs-punctuation">,</span>
+    <span class="hljs-attr">"max-file"</span><span class="hljs-punctuation">:</span> <span class="hljs-string">"3"</span>
+  <span class="hljs-punctuation">}</span>
+<span class="hljs-punctuation">}</span></code></pre></div>
+<p>这将限制每个容器的日志文件大小为 10MB，并保留最多 3 个日志文件。</p>
+<h2 id="总结">总结</h2>
+<p>更改 Docker 的默认数据目录是解决存储空间不足问题的有效方法。通过本文详细介绍的步骤，您可以安全地迁移 Docker 数据目录，并确保 Docker 服务正常运行。在执行这些操作时，请务必备份重要数据，并小心处理文件权限和系统配置。通过合理规划和管理存储资源，可以提高 Docker 环境的稳定性和性能，从而更好地支持应用程序的开发和部署。</p>
+<p>相关实践学习</p>
+<p>日志服务之使用Nginx模式采集日志</p>
+<p>本文介绍如何通过日志服务控制台创建Nginx模式的Logtail配置快速采集Nginx日志并进行多维度分析。</p>
 ]]></content:encoded>
         </item>
         <item>
-            <title><![CDATA[docker --link容器互联]]></title>
+            <title><![CDATA[011.docker --link容器互联]]></title>
             <guid>1bb67b24f231401e821f1e5b415498bf</guid>
             <pubDate>Mon, 25 Mar 2024 03:15:52 GMT</pubDate>
             <content:encoded><![CDATA[<h4 id="docker-link容器互联">docker --link容器互联</h4>
@@ -366,7 +231,7 @@ tomcat和mysql建立link之后,在tomcat里可以直接ping通mysql的容器名.
 ]]></content:encoded>
         </item>
         <item>
-            <title><![CDATA[Docker save 和 export 命令的区别]]></title>
+            <title><![CDATA[010.Docker save 和 export 命令的区别]]></title>
             <guid>a5617dc9eeca43b2a090679d9b108dcb</guid>
             <pubDate>Mon, 25 Mar 2024 01:37:37 GMT</pubDate>
             <content:encoded><![CDATA[<blockquote>
@@ -393,87 +258,7 @@ tomcat和mysql建立link之后,在tomcat里可以直接ping通mysql的容器名.
 ]]></content:encoded>
         </item>
         <item>
-            <title><![CDATA[Linux 系统精粹：深入解析 PROMPT_COMMAND 环境变量及其实用技巧-CSDN博客]]></title>
-            <guid>2fe71f94f3ba41aca5280795a24a1745</guid>
-            <pubDate>Mon, 11 Mar 2024 06:36:53 GMT</pubDate>
-            <content:encoded><![CDATA[<p>PROMPT_COMMAND 是 Linux 系统中一个非常有用的环境变量，它允许用户指定一个命令或一系列命令在显示每个主提示符之前执行。这个功能在许多方面都很有用，比如自定义提示信息、运行检查或日志记录等。在本文中，我们将深入探讨 PROMPT_COMMAND 的概念、用法以及一些实用的示例，帮助您更高效地使用 Linux 系统。</p>
-<h4 id="1-prompt_command-简介">1. PROMPT_COMMAND 简介</h4>
-<p>PROMPT_COMMAND 是 Bash shell 的一个环境变量。当设置了这个变量时，Bash 会在每次主提示符出现之前执行其值指定的命令。这为用户提供了一个强大的机制，用于增强和定制他们的命令行体验。</p>
-<h4 id="2-prompt_command-的工作原理">2. PROMPT_COMMAND 的工作原理</h4>
-<p>在 Bash 中，每次命令执行完毕后，shell 都会检查 PROMPT_COMMAND 环境变量。如果这个变量被设置了，Bash 会执行它的值指定的命令，然后再显示主提示符。这意味着我们可以使用 PROMPT_COMMAND 执行各种任务，比如更新环境变量、显示自定义消息、记录历史命令等。</p>
-<h4 id="3-如何设置-prompt_command">3. 如何设置 PROMPT_COMMAND</h4>
-<p>设置 PROMPT_COMMAND 非常简单。可以在命令行中直接设置它，也可以在 <code>.bashrc</code> 文件中设置它以便每次登录时自动应用。以下是一些设置 PROMPT_COMMAND 的例子：</p>
-<div><pre class="hljs"><code>`# 直接在命令行中设置 <span class="hljs-keyword">export</span> PROMPT_COMMAND=<span class="hljs-string">'echo -n "当前时间: "; date'</span>  # 在 .bashrc 文件中设置 echo <span class="hljs-string">"export PROMPT_COMMAND='echo -n 当前路径: ; pwd'"</span> &gt;&gt; ~/.bashrc`
-</code></pre></div>
-<h4 id="4-实用的-prompt_command-示例">4. 实用的 PROMPT_COMMAND 示例</h4>
-<h5 id="示例-1-显示当前时间">示例 1: 显示当前时间</h5>
-<p>可以设置 PROMPT_COMMAND 以在每个提示符前显示当前时间。</p>
-<div><pre class="hljs"><code>`export PROMPT_COMMAND='echo -n <span class="hljs-string">"当前时间: $(date "</span>+<span class="hljs-built_in">%H</span>:<span class="hljs-built_in">%M</span>:<span class="hljs-built_in">%S</span><span class="hljs-string">")"</span>'`</code></pre></div>
-<h5 id="示例-2-自定义提示信息">示例 2: 自定义提示信息</h5>
-<p>使用 PROMPT_COMMAND 来自定义shell 提示信息，显示更多有用信息。</p>
-<div><pre class="hljs"><code>`export PROMPT_COMMAND='PS1=<span class="hljs-string">"在 $(pwd) [$(date "</span>+<span class="hljs-built_in">%H</span>:<span class="hljs-built_in">%M</span>:<span class="hljs-built_in">%S</span><span class="hljs-string">")]$ "</span>'`
-</code></pre></div>
-<h5 id="示例-3-命令执行时间">示例 3: 命令执行时间</h5>
-<p>记录并显示上一个命令执行花费的时间。</p>
-<div><pre class="hljs"><code>`<span class="hljs-built_in">export</span> <span class="hljs-attribute">PROMPT_COMMAND</span>=<span class="hljs-string">'echo -n "上个命令执行时间: $SECONDS 秒"'</span>`</code></pre></div>
-<img width="962" height="962" src="/_resources/fe67129083a04ab8895a07df86155cfe.png" class="jop-noMdConv" />
-<h4 id="5-注意事项和最佳实践">5. 注意事项和最佳实践</h4>
-<ul>
-<li><strong>避免复杂命令</strong>: 尽量不要在 PROMPT_COMMAND 中放置过于复杂或耗时的命令，这可能会影响命令行体验。</li>
-<li><strong>备份</strong>: 在修改 <code>.bashrc</code> 或其他配置文件之前，建议先备份。</li>
-<li><strong>测试</strong>: 在应用任何新的 PROMPT_COMMAND 设置之前，先在命令行中测试它们以确保它们按预期工作。</li>
-</ul>
-<h4 id="6-结论">6. 结论</h4>
-<p>PROMPT_COMMAND 是 Bash shell 的一个强大特性，允许用户在显示每个主提示符之前执行特定的命令。无论我们是想自定义自己的提示信息，还是想记录和监控shell 活动，PROMPT_COMMAND 都能提供所需的灵活性和功能。通过上述示例和指导，我们能开始利用这个功能，使自己的 Linux 体验更加高效和愉快。</p>
-]]></content:encoded>
-        </item>
-        <item>
-            <title><![CDATA[解决使用Cloudflare加速vercel“您的连接不是私密连接”问题解决]]></title>
-            <guid>810bd4ecd44f482faf41fcd3881ab242</guid>
-            <pubDate>Fri, 01 Mar 2024 04:44:54 GMT</pubDate>
-            <content:encoded><![CDATA[<h2 id="前言"><a title="前言" href="#%E5%89%8D%E8%A8%80"></a>前言</h2>
-<p>近期在vercel建立了一个个人网站，因为vercel无法访问，于是决定使用cloudflare进行代理加速。</p>
-<h2 id="如何配置"><a title="如何配置" href="#%E5%A6%82%E4%BD%95%E9%85%8D%E7%BD%AE"></a>如何配置</h2>
-<p>根据vercel的官方文档，将cloudflare（以下简称CF）与vercel结合使用有两种方法。第一种无代理（仅限DNS）的方法不能避免我们上述提到的问题，所以使用第二种，但是文档本身可能不那么好理解，因此分享这篇日志提供参考。</p>
-<h3 id="替换域名dns服务器"><a title="替换域名DNS服务器" href="#%E6%9B%BF%E6%8D%A2%E5%9F%9F%E5%90%8DDNS%E6%9C%8D%E5%8A%A1%E5%99%A8"></a>替换域名DNS服务器</h3>
-<p>将域名添加到CF之后，需要在你的域名注册商处修改DNS服务器为CF提供的DNS，通常为<code>mia.ns.cloudflare.com</code>和<code>rick.ns.cloudflare.com</code>。以腾讯云为例，在Dnspod无法修改NS记录且修改也无效，需要登陆腾讯云控制台，在域名处点击管理，然后找到DNS服务器进行修改。</p>
-<h3 id="解析到vercel"><a title="解析到vercel" href="#%E8%A7%A3%E6%9E%90%E5%88%B0vercel"></a>解析到vercel</h3>
-<p>进入CF中域名控制台，点击上方DNS图标，添加记录，A记录或者CNAME记录解析到你部署在vercel的项目。但是这个时候vercel仍然会显示未正确配置，并且这个时候访问很有可能返回错误。因为当 vercel 构建项目时，构建过程的最后一步是颁发 SSL 证书。作为此步骤的一部分，vercel 向 <code>域名/.well-known/acme-challenge</code> 发出 HTTP 请求。如果此 HTTP 请求被重定向到 HTTPS，Vercel 将无法颁发 SSL 证书。<br />
-根据文档我们来用命令进行验证（注意协议是http）：</p>
-<p>curl <a title="http://example.com/.well-known/acme-challenge" href="http://example.com/.well-known/acme-challenge">http://example.com/.well-known/acme-challenge</a> -I</p>
-<p>如果能通过域名访问vercel将会返回：</p>
-<p>curl <a title="http://example.com/.well-known/acme-challenge" href="http://example.com/.well-known/acme-challenge">http://example.com/.well-known/acme-challenge</a> -I<br />
-HTTP/1.1 404 Not Found</p>
-<p>如果运行命令收到<code>3xx</code>重定向，那么CF会阻止访问此路由，且vercel会将域名标记为未配置。</p>
-<p>curl <a title="http://example.com/.well-known/acme-challenge" href="http://example.com/.well-known/acme-challenge">http://example.com/.well-known/acme-challenge</a> -I<br />
-HTTP/1.1 308 Moved Permanently</p>
-<p><a title="https://cdn.hin.cool/pic/sc/cfcurl.jpg/sy" href="https://cdn.hin.cool/pic/sc/cfcurl.jpg/sy"><img src="/_resources/b9ae6842cf1546cbb49301783d9865a0.jpg" /></a></p>
-<p>本机测试结果为301重定向</p>
-<h2 id="配置cloudflare规则"><a title="配置cloudflare规则" href="#%E9%85%8D%E7%BD%AEcloudflare%E8%A7%84%E5%88%99"></a>配置cloudflare规则</h2>
-<h3 id="创建屏蔽规则"><a title="创建屏蔽规则" href="#%E5%88%9B%E5%BB%BA%E5%B1%8F%E8%94%BD%E8%A7%84%E5%88%99"></a>创建屏蔽规则</h3>
-<p>为防止上述请求被重定向，需要通过以下方式创建https 例外页面规则：</p>
-<ol>
-<li>
-<p>在CF控制台的“规则”选项卡中选择“创建页面规则”；</p>
-</li>
-<li>
-<p>在“如果 URL 匹配”文本字段中输入 <code>*example.com//.well-known/acme-challenge/*</code>；</p>
-</li>
-<li>
-<p>从“选择设置”下拉列表中选择“SSL”，然后从“选择 SSL 设置”下拉列表中选择“关”；</p>
-</li>
-<li>
-<p>点击“保存并部署”按钮。</p>
-</li>
-</ol>
-<p>cloudflare规则设置</p>
-<p><strong>说明：这个时候使用curl命令测试，不出意外返回应该就是<code>HTTP/1.1 404 Not Found</code>，那么你的域名便可正常访问。如果仍然是301重定向，尝试关闭CF中的始终使用HTTPS。</strong></p>
-<p><strong>参考官方</strong><br />
-<a title="https://vercel.com/docs/integrations/cloudflare#using-wildcard-domains-optional" href="https://vercel.com/docs/integrations/cloudflare#using-wildcard-domains-optional">vercel与cloudflare集成 https://vercel.com/docs/integrations/cloudflare#using-wildcard-domains-optional</a></p>
-]]></content:encoded>
-        </item>
-        <item>
-            <title><![CDATA[Dockerfile指令详解]]></title>
+            <title><![CDATA[009.Dockerfile指令详解]]></title>
             <guid>f9a74c05fb8849a5b41bb73e21abbb6a</guid>
             <pubDate>Mon, 05 Feb 2024 08:47:45 GMT</pubDate>
             <content:encoded><![CDATA[<h1 id="1copy-复制文件">1.COPY 复制文件</h1>
@@ -822,7 +607,7 @@ RUN <span class="hljs-keyword">lll </span><span class="hljs-comment">; ls</span>
 ]]></content:encoded>
         </item>
         <item>
-            <title><![CDATA[Dockerfile 哪些命令会构建新的镜像层]]></title>
+            <title><![CDATA[008.dockerfile 哪些命令会构建新的镜像层]]></title>
             <guid>ffdd163ce89e449f891380e816e1b54f</guid>
             <pubDate>Mon, 05 Feb 2024 08:44:53 GMT</pubDate>
             <content:encoded><![CDATA[<h2 id="dockerfile-哪些命令会构建新的镜像层">Dockerfile: 哪些命令会构建新的镜像层</h2>
@@ -856,7 +641,7 @@ RUN <span class="hljs-keyword">lll </span><span class="hljs-comment">; ls</span>
 ]]></content:encoded>
         </item>
         <item>
-            <title><![CDATA[使用 Dockerfile 定制镜像]]></title>
+            <title><![CDATA[007.使用 Dockerfile 定制镜像]]></title>
             <guid>85438dc178f744db80cf03f114b9bc0d</guid>
             <pubDate>Mon, 05 Feb 2024 08:12:36 GMT</pubDate>
             <content:encoded><![CDATA[<h3 id="1from-指定基础镜像">1.FROM 指定基础镜像</h3>
@@ -917,7 +702,7 @@ Sending <span class="hljs-keyword">build </span><span class="hljs-built_in">cont
 ]]></content:encoded>
         </item>
         <item>
-            <title><![CDATA[Docker命令]]></title>
+            <title><![CDATA[006.docker命令]]></title>
             <guid>77c28c4bfc5c4091a7f0aa3e30330811</guid>
             <pubDate>Mon, 05 Feb 2024 06:10:12 GMT</pubDate>
             <content:encoded><![CDATA[<h3 id="1获取镜像">1.获取镜像</h3>
@@ -1018,6 +803,153 @@ docker exec 后边可以跟多个参数，这里主要说明 -i -t 参数。<br 
 <h3 id="14清理所有处于终止状态的容器">14.清理所有处于终止状态的容器</h3>
 <p>用 docker container ls -a 命令可以查看所有已经创建的包括终止状态的容器，如果数量太多要一个个删除可能会很麻烦，用下面的命令可以清理掉所有处于终止状态的容器。<br />
 <code>$ docker container prune</code></p>
+]]></content:encoded>
+        </item>
+        <item>
+            <title><![CDATA[005.CentOS - Docker]]></title>
+            <guid>aa1cd4c0f756490abd47ce04310b4d6e</guid>
+            <pubDate>Sun, 04 Feb 2024 09:25:34 GMT</pubDate>
+            <content:encoded><![CDATA[<h2 id="centos">CentOS</h2>
+<p>警告：切勿在没有配置 Docker YUM 源的情况下直接使用 yum 命令安装 Docker.</p>
+<h3 id="准备工作">准备工作</h3>
+<p><strong>系统要求</strong><br />
+Docker 支持 64 位版本 CentOS 7/8，并且要求内核版本不低于 3.10。 CentOS 7 满足最低内核的要求，但由于内核版本比较低，部分功能（如 overlay2 存储层驱动）无法使用，并且部分功能可能不太稳定。<br />
+卸载旧版本<br />
+旧版本的 Docker 称为 docker 或者 docker-engine，使用以下命令卸载旧版本：</p>
+<div><pre class="hljs"><code>                  docker-client <span class="hljs-string">\</span>
+                  docker-client-latest <span class="hljs-string">\</span>
+                  docker-common <span class="hljs-string">\</span>
+                  docker-latest <span class="hljs-string">\</span>
+                  docker-latest-logrotate <span class="hljs-string">\</span>
+                  docker-logrotate <span class="hljs-string">\</span>
+                  docker-selinux <span class="hljs-string">\</span>
+                  docker-engine-selinux <span class="hljs-string">\</span>
+                  docker-engine</code></pre></div>
+<p>使用 yum 安装<br />
+执行以下命令安装依赖包：<br />
+<code>$ sudo yum install -y yum-utils</code><br />
+鉴于国内网络问题，强烈建议使用国内源，官方源请在注释中查看。<br />
+执行下面的命令添加 yum 软件源：</p>
+<div><pre class="hljs"><code>$ sudo yum-config-manager \
+    --add-repo \
+    https:<span class="hljs-regexp">//mi</span>rrors.aliyun.com<span class="hljs-regexp">/docker-ce/</span>linux<span class="hljs-regexp">/centos/</span>docker-ce.repo
+​
+$ sudo sed -i <span class="hljs-string">'s/download.docker.com/mirrors.aliyun.com\/docker-ce/g'</span> <span class="hljs-regexp">/etc/yum</span>.repos.d/docker-ce.repo
+​
+<span class="hljs-comment"># 官方源</span>
+<span class="hljs-comment"># $ sudo yum-config-manager \</span>
+<span class="hljs-comment">#     --add-repo \</span>
+<span class="hljs-comment">#     https://download.docker.com/linux/centos/docker-ce.repo</span></code></pre></div>
+<p>如果需要测试版本的 Docker 请执行以下命令：<br />
+<code>$ sudo yum-config-manager --enable docker-ce-test</code><br />
+安装 Docker<br />
+更新 yum 软件源缓存，并安装 docker-ce。<br />
+<code>$ sudo yum install docker-ce docker-ce-cli containerd.io</code><br />
+CentOS8 额外设置<br />
+由于 CentOS8 防火墙使用了 nftables，但 Docker 尚未支持 nftables， 我们可以使用如下设置使用 iptables：<br />
+更改 /etc/firewalld/firewalld.conf<br />
+<code># FirewallBackend=nftables FirewallBackend=iptables 或者执行如下命令： $ firewall-cmd --permanent --zone=trusted --add-interface=docker0 ​ $ firewall-cmd --reload </code><br />
+使用脚本自动安装<br />
+在测试或开发环境中 Docker 官方为了简化安装流程，提供了一套便捷的安装脚本，CentOS 系统上可以使用这套脚本安装，另外可以通过 --mirror 选项使用国内源进行安装：<br />
+若你想安装测试版的 Docker, 请从 test.docker.com 获取脚本</p>
+<div><pre class="hljs"><code><span class="hljs-comment"># $ curl -fsSL test.docker.com -o get-docker.sh</span>
+$ <span class="hljs-string">curl</span> -<span class="hljs-string">fsSL</span> <span class="hljs-string">get</span>.<span class="hljs-string">docker</span>.<span class="hljs-string">com</span> -<span class="hljs-string">o</span> <span class="hljs-built_in">get-docker.sh</span>
+$ <span class="hljs-string">sudo</span> <span class="hljs-string">sh</span> <span class="hljs-built_in">get-docker.sh</span> <span class="hljs-built_in">--mirror</span> <span class="hljs-string">Aliyun</span>
+<span class="hljs-comment"># $ sudo sh get-docker.sh --mirror AzureChinaCloud</span></code></pre></div>
+<p>执行这个命令后，脚本就会自动的将一切准备工作做好，并且把 Docker 的稳定(stable)版本安装在系统中。<br />
+启动 Docker</p>
+<div><pre class="hljs"><code><span class="hljs-variable">$</span> sudo systemctl enable docker
+<span class="hljs-variable">$</span> sudo systemctl <span class="hljs-built_in">start</span> docker</code></pre></div>
+<p>建立 docker 用户组<br />
+默认情况下，docker 命令会使用  与 Docker 引擎通讯。而只有 root 用户和 docker 组的用户才可以访问 Docker 引擎的 Unix socket。出于安全考虑，一般 Linux 系统上不会直接使用 root 用户。因此，更好地做法是将需要使用 docker 的用户加入 docker 用户组。<br />
+建立 docker 组：<br />
+<code>$ sudo groupadd docker</code><br />
+将当前用户加入 docker 组：<br />
+<code>$ sudo usermod -aG docker $USER</code><br />
+退出当前终端并重新登录，进行如下测试。<br />
+测试 Docker 是否安装正确</p>
+<div><pre class="hljs"><code>$ docker run <span class="hljs-comment">--rm hello-world</span>
+​
+Unable <span class="hljs-built_in">to</span> find image <span class="hljs-string">'hello-world:latest'</span> locally
+latest: Pulling <span class="hljs-built_in">from</span> library/hello-world
+b8dfde127a29: Pull complete
+Digest: sha256:<span class="hljs-number">308866</span>a43596e83578c7dfa15e27a73011bdd402185a84c5cd7f32a88b501a24
+Status: Downloaded newer image <span class="hljs-keyword">for</span> hello-world:latest
+​
+Hello <span class="hljs-built_in">from</span> Docker!
+This message shows that your installation appears <span class="hljs-built_in">to</span> be working correctly.
+​
+To generate this message, Docker took <span class="hljs-keyword">the</span> following steps:
+ <span class="hljs-number">1.</span> The Docker client contacted <span class="hljs-keyword">the</span> Docker daemon.
+ <span class="hljs-number">2.</span> The Docker daemon pulled <span class="hljs-keyword">the</span> <span class="hljs-string">"hello-world"</span> image <span class="hljs-built_in">from</span> <span class="hljs-keyword">the</span> Docker Hub.
+    (amd64)
+ <span class="hljs-number">3.</span> The Docker daemon created <span class="hljs-keyword">a</span> <span class="hljs-built_in">new</span> container <span class="hljs-built_in">from</span> that image which runs <span class="hljs-keyword">the</span>
+    executable that produces <span class="hljs-keyword">the</span> output you are currently reading.
+ <span class="hljs-number">4.</span> The Docker daemon streamed that output <span class="hljs-built_in">to</span> <span class="hljs-keyword">the</span> Docker client, which sent <span class="hljs-keyword">it</span>
+    <span class="hljs-built_in">to</span> your terminal.
+​
+To <span class="hljs-keyword">try</span> something more ambitious, you can run <span class="hljs-keyword">an</span> Ubuntu container <span class="hljs-keyword">with</span>:
+ $ docker run -<span class="hljs-keyword">it</span> ubuntu bash
+​
+Share images, automate workflows, <span class="hljs-keyword">and</span> more <span class="hljs-keyword">with</span> <span class="hljs-keyword">a</span> free Docker ID:
+ <span class="hljs-keyword">https</span>://hub.docker.com/
+​
+For more examples <span class="hljs-keyword">and</span> ideas, visit:
+ <span class="hljs-keyword">https</span>://docs.docker.com/<span class="hljs-built_in">get</span>-started/</code></pre></div>
+<p>若能正常输出以上信息，则说明安装成功。<br />
+镜像加速<br />
+如果在使用过程中发现拉取 Docker 镜像十分缓慢，可以配置 Docker 。<br />
+添加内核参数<br />
+如果在 CentOS 使用 Docker 看到下面的这些警告信息：</p>
+<div><pre class="hljs"><code><span class="hljs-symbol">WARNING: </span>bridge-nf-call-iptables is disabled
+<span class="hljs-symbol">WARNING: </span>bridge-nf-call-ip6tables is disabled</code></pre></div>
+<p>请添加内核配置参数以启用这些功能。</p>
+<div><pre class="hljs"><code>$ sudo tee -<span class="hljs-selector-tag">a</span> /etc/sysctl<span class="hljs-selector-class">.conf</span> &lt;&lt;-EOF
+net<span class="hljs-selector-class">.bridge</span><span class="hljs-selector-class">.bridge-nf-call-ip6tables</span> = <span class="hljs-number">1</span>
+net<span class="hljs-selector-class">.bridge</span><span class="hljs-selector-class">.bridge-nf-call-iptables</span> = <span class="hljs-number">1</span>
+EOF</code></pre></div>
+<p>然后重新加载 sysctl.conf 即可<br />
+<code>$ sudo sysctl -p</code></p>
+]]></content:encoded>
+        </item>
+        <item>
+            <title><![CDATA[004.修改docker0网桥地址]]></title>
+            <guid>90fea9db360e45058218f13a6fc27016</guid>
+            <pubDate>Tue, 23 Jan 2024 09:06:20 GMT</pubDate>
+            <content:encoded><![CDATA[<p>第一步 删除原有配置：</p>
+<div><pre class="hljs"><code>sudo<span class="hljs-built_in"> service </span>docker stop
+sudo<span class="hljs-built_in"> ip </span>link <span class="hljs-built_in">set</span> dev docker0 down
+sudo brctl delbr docker0
+sudo iptables -t<span class="hljs-built_in"> nat </span>-F POSTROUTING</code></pre></div>
+<p>第二步 创建新的网桥：</p>
+<div><pre class="hljs"><code>sudo brctl addbr docker0
+sudo<span class="hljs-built_in"> ip </span>addr <span class="hljs-built_in">add</span> 192.168.200.1/24 dev docker0
+sudo<span class="hljs-built_in"> ip </span>link <span class="hljs-built_in">set</span> dev docker0 up</code></pre></div>
+<p>第三步 配置Docker的文件：<br />
+注意： 这里是 增加下面的配置</p>
+<p> </p>
+<div><pre class="hljs"><code>vi /etc/docker/daemon.json
+{
+<span class="hljs-meta">...</span> <span class="language-javascript"><span class="hljs-string">"bip"</span>: <span class="hljs-string">"192.168.200.1/24"</span>,  注意bip是网关地址</span>
+<span class="hljs-meta">...</span>
+}</code></pre></div>
+<p>第四步 重启主机：</p>
+<div><pre class="hljs"><code><span class="hljs-attribute">sudo reboot</span></code></pre></div>
+<p>停止Docker服务：</p>
+<p>sudo systemctl stop docker</p>
+<p>找到或创建Docker的守护进程配置文件daemon.json，通常位于/etc/docker/目录下。</p>
+<p>在daemon.json中设置bip参数来修改默认网段。例如，要将网段改为192.168.1.0/24，你可以这样设置：</p>
+<p>{<br />
+"bip": "192.168.1.0/24"<br />
+}</p>
+<p>注意：bip是Docker的默认网桥IP（bridge IP），它会影响容器内网网段。</p>
+<p>保存配置文件并重新启动Docker服务：</p>
+<p>sudo systemctl start docker</p>
+<p>请确保新的网段与现有网络中的设备没有冲突。修改网段可能会影响正在运行的容器，因此在修改之前应当停止所有容器或计划维护时间。</p>
+<p> </p>
+<p> </p>
+<p>删除网桥<br />
+sudo ip link set dev br0 down</p>
 ]]></content:encoded>
         </item>
     </channel>

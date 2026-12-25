@@ -20,8 +20,8 @@
     <!-- style -->
     <link rel="stylesheet" href="/_assets/style.css">
     <link rel="stylesheet" href="/_assets/css/media.css">
-	<meta name="keywords" content="如何修改docker0网桥地址">
-    <title>如何修改docker0网桥地址-IT民工</title>
+	<meta name="keywords" content="004.修改docker0网桥地址">
+    <title>004.修改docker0网桥地址-IT民工</title>
 <link rel="stylesheet" href="/_markdown_plugin_assets/highlight.js/atom-one-light.css" /></head>
 <body>
 <!-- 头部 -->
@@ -105,7 +105,7 @@
         <div class="left">
             <!-- 文章主体 -->
             <div class="contents">
-                <div class="title">如何修改docker0网桥地址</div>
+                <div class="title">004.修改docker0网桥地址</div>
                 <div class="title_t">时间：2024-01-23 17:06丨编辑：<a href="/index.html">IT民工</a></div>
                 <div class="ner">
                   <p>第一步 删除原有配置：</p>
@@ -119,21 +119,33 @@ sudo<span class="hljs-built_in"> ip </span>addr <span class="hljs-built_in">add<
 sudo<span class="hljs-built_in"> ip </span>link <span class="hljs-built_in">set</span> dev docker0 up</code></pre></div>
 <p>第三步 配置Docker的文件：<br />
 注意： 这里是 增加下面的配置</p>
+<p> </p>
 <div><pre class="hljs"><code>vi /etc/docker/daemon.json
 {
-<span class="hljs-meta">...</span> <span class="language-javascript"><span class="hljs-string">"bip"</span>: <span class="hljs-string">"192.168.200.1/24"</span>,</span>
+<span class="hljs-meta">...</span> <span class="language-javascript"><span class="hljs-string">"bip"</span>: <span class="hljs-string">"192.168.200.1/24"</span>,  注意bip是网关地址</span>
 <span class="hljs-meta">...</span>
 }</code></pre></div>
 <p>第四步 重启主机：</p>
 <div><pre class="hljs"><code><span class="hljs-attribute">sudo reboot</span></code></pre></div>
+<p>停止Docker服务：</p>
+<p>sudo systemctl stop docker</p>
+<p>找到或创建Docker的守护进程配置文件daemon.json，通常位于/etc/docker/目录下。</p>
+<p>在daemon.json中设置bip参数来修改默认网段。例如，要将网段改为192.168.1.0/24，你可以这样设置：</p>
+<p>{<br />
+"bip": "192.168.1.0/24"<br />
+}</p>
+<p>注意：bip是Docker的默认网桥IP（bridge IP），它会影响容器内网网段。</p>
+<p>保存配置文件并重新启动Docker服务：</p>
+<p>sudo systemctl start docker</p>
+<p>请确保新的网段与现有网络中的设备没有冲突。修改网段可能会影响正在运行的容器，因此在修改之前应当停止所有容器或计划维护时间。</p>
+<p> </p>
+<p> </p>
+<p>删除网桥<br />
+sudo ip link set dev br0 down</p>
 
                 </div>
 				<div style="padding:15px;">
 				   <a href="javascript:;">
-						
-							标签: 
-									<span >docker</span>
-									
 						</a>
 				</div>
                 <div class="label"> 转载请注明出处！--- IT民工 </div>
