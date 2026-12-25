@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<!-- head--->
+    
+	<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no, minimum-scale=1.0, maximum-scale=1.0"/>
+    <meta charset="UTF-8">
+	<meta name="keywords" content="IT,Linux,Docker,K8S,网络, Java, Python, XHTML, JavaScript">
+	<meta name="keywords" content="IT民工,IT Worker">
+	<meta name="description" content="IT技术分享">
+    <!-- libs css-->
+    <link rel="stylesheet" href="/_assets/css/bootstrap.css">
+    <link rel="stylesheet" href="/_assets/css/tool.css">
+    <!-- libs js -->
+    <script src="/_assets/js/jquery-1.8.2.min.js"></script>
+    <script src="/_assets/js/jquery.ba-hashchange.js"></script>
+    <!--<script src="/_assets/js/onePage.js"></script>-->
+    <script src="/_assets/js/tool.js"></script>
+    <script src="/_assets/js/base.js"></script>
+    <!-- style -->
+    <link rel="stylesheet" href="/_assets/style.css">
+    <link rel="stylesheet" href="/_assets/css/media.css">
+	<meta name="keywords" content="004.修改docker0网桥地址">
+    <title>004.修改docker0网桥地址-IT民工</title>
+<link rel="stylesheet" href="/_markdown_plugin_assets/highlight.js/atom-one-light.css" /></head>
+<body>
+<!-- 头部 -->
+<div class="header">
+    <div class="container header-all phone">
+        <div class="logo"><a href="/index.html"><img src="/_assets/images/logo.png"/></a></div>
+        <div class="phone-show" id="phone-show">
+            <div></div>
+            <div></div>
+            <div></div>
+        </div>
+        <ul class="nav" id="header-nav">
+		
+		
+		
+          <li><a href="/index.html"><i class="iconfont">&#xe6cb;</i>首页</a></li>
+        
+		
+          <li><a href="/archives.html"><i class="iconfont">&#xe690;</i>归档</a></li>
+        
+		
+          <li><a href="/about.html"><i class="iconfont">&#xe69e;</i>关于</a></li>
+        
+		 
+		
+          <li><a href="/rss.xml"><i class="iconfont">&#xe6cb;</i>RSS</a></li>
+          
+	           
+        </ul>
+    </div>
+</div>
+<t></t>
+
+<!-- 内容 -->
+<div class="content container" data-content>
+    <!-- 一级 -->
+					
+    <ul class="list row bj-white" id="list-1">
+        <li class="title">
+            <i class="iconfont c-hong">&#xe940;</i>热门推介<label>欢迎访问IT民工的网站！</label>
+        </li>
+        <div>
+            <li class="cont-req">
+                <a class="t1_pick"><img src="/_assets/images/header-img-1.jpg"/></a>
+				
+					<h3><a href="/article/007.-dockerfile.html" >007.使用 Dockerfile 定制镜像</a></h3>
+
+				
+            </li>
+            <li class="cont-req">
+                <a class="t1_pick"><img src="/_assets/images/header-img-2.jpg"/></a>
+				
+					<h3><a href="/article/006.docker.html" >006.docker命令</a></h3>
+				
+            </li>
+            <li class="cont-req">
+                <a class="t1_pick"><img src="/_assets/images/header-img-3.jpg"/></a>
+				
+					<h3><a href="/article/005.centos-docker.html" >005.CentOS - Docker</a></h3>
+				
+            </li>
+            <li class="cont-req">
+                <a class="t1_pick"><img src="/_assets/images/header-img-4.jpg"/></a>
+				
+					<h3><a href="/article/004.docker0.html" >004.修改docker0网桥地址</a></h3>
+				
+				
+            </li>
+            <li class="cont-req">
+                <a class="t1_pick"><img src="/_assets/images/header-img-5.jpg"/></a>
+				
+					<h3><a href="/article/003.docker.html" >003.docker自定义数据目录</a></h3>
+				
+				
+            </li>
+        </div>
+    </ul>
+    <!-- 二级 -->
+    <div class="love2" >
+
+        <div class="left">
+            <!-- 文章主体 -->
+            <div class="contents">
+                <div class="title">004.修改docker0网桥地址</div>
+                <div class="title_t">时间：2026-12-25 11:15丨编辑：<a href="/index.html">IT民工</a></div>
+                <div class="ner">
+                  <p>第一步 删除原有配置：</p>
+<div><pre class="hljs"><code>sudo<span class="hljs-built_in"> service </span>docker stop
+sudo<span class="hljs-built_in"> ip </span>link <span class="hljs-built_in">set</span> dev docker0 down
+sudo brctl delbr docker0
+sudo iptables -t<span class="hljs-built_in"> nat </span>-F POSTROUTING</code></pre></div>
+<p>第二步 创建新的网桥：</p>
+<div><pre class="hljs"><code>sudo brctl addbr docker0
+sudo<span class="hljs-built_in"> ip </span>addr <span class="hljs-built_in">add</span> 192.168.200.1/24 dev docker0
+sudo<span class="hljs-built_in"> ip </span>link <span class="hljs-built_in">set</span> dev docker0 up</code></pre></div>
+<p>第三步 配置Docker的文件：<br />
+注意： 这里是 增加下面的配置</p>
+<p> </p>
+<div><pre class="hljs"><code>vi /etc/docker/daemon.json
+{
+<span class="hljs-meta">...</span> <span class="language-javascript"><span class="hljs-string">"bip"</span>: <span class="hljs-string">"192.168.200.1/24"</span>,  注意bip是网关地址</span>
+<span class="hljs-meta">...</span>
+}</code></pre></div>
+<p>第四步 重启主机：</p>
+<div><pre class="hljs"><code><span class="hljs-attribute">sudo reboot</span></code></pre></div>
+<p>停止Docker服务：</p>
+<p>sudo systemctl stop docker</p>
+<p>找到或创建Docker的守护进程配置文件daemon.json，通常位于/etc/docker/目录下。</p>
+<p>在daemon.json中设置bip参数来修改默认网段。例如，要将网段改为192.168.1.0/24，你可以这样设置：</p>
+<p>{<br />
+"bip": "192.168.1.0/24"<br />
+}</p>
+<p>注意：bip是Docker的默认网桥IP（bridge IP），它会影响容器内网网段。</p>
+<p>保存配置文件并重新启动Docker服务：</p>
+<p>sudo systemctl start docker</p>
+<p>请确保新的网段与现有网络中的设备没有冲突。修改网段可能会影响正在运行的容器，因此在修改之前应当停止所有容器或计划维护时间。</p>
+<p> </p>
+<p> </p>
+<p>删除网桥<br />
+sudo ip link set dev br0 down</p>
+
+                </div>
+				<div style="padding:15px;">
+				   <a href="javascript:;">
+						</a>
+				</div>
+                <div class="label"> 转载请注明出处！--- IT民工 </div>
+               
+            </div>           
+        </div>
+	<!----侧边栏 --->
+	        <div class="right" id="list-right">
+            <!-- 关于我 -->
+            <div class="thisMe">
+                <div class="touPick">
+				<img src="/_assets/images/aboutme.jpg" alt="图片走丢了" title="IT民工"></div>
+				<ul>
+                    <li><b style="font-size:20px;">IT民工</b></li>
+                </ul>
+				<br>
+                <ul>
+                    <li><a href="/index.html" style="text-decoration:none;" title="主页" class="iconfont">&#xe619;</a></li>
+                    <li><a target="_blank" href="mailto:dliangliang@cock.li" title="联系我" style="text-decoration:none;" class="iconfont">&#xe667;</a></li>
+                    <li><a href="/about.html" style="text-decoration:none;" title="关于我" class="iconfont">&#xe645;</a></li>
+                </ul>
+            </div>
+            <!-- 建站史 -->
+            <div class="ku">
+                <div class="title">建站史</div>
+                <div class="shus">
+                    <div class="line"></div>
+                    <div class="shus-cont">
+                        <a>Joplin</a><br>
+                        <a>MarkDown</a><br>
+                        <a>Pages Publisher</a><br>
+                        <a>GitHub Pages</a><br>
+                        <a>Cloudflare Pages</a><br>
+                        <a>Vercel Project</a><br>
+                        <a href="javascript:;" class="href-all">查看全部</a>
+                    </div>
+                </div>
+            </div>
+   
+            <!-- 标签云 -->
+            <div class="labels" id="labels">
+                <div class="title">标签云</div>
+                <a>打工狗</a>
+                <a>代码奴</a>
+                <a>金融嗜好</a>
+                <a>X瘾患者</a>
+                <a>偶尔撸B</a>
+                <a>精分患者</a>
+                <a>软肋不少</a>
+                <a>喜历史</a>
+            </div>
+            <!-- 友情链接 -->
+            <div class="ku">
+                <div class="title">左邻右舍</div>
+                <div class="neighbor">
+                    <a target="_blank" href="https://www.zhihu.com/people/economicsshare" title="知乎：巴甫洛夫的实验">知乎：巴甫洛夫的实验</a>
+                    <a target="_blank" href="https://space.bilibili.com/18059632" title="B站：巴甫洛夫的实验">B站：巴甫洛夫的实验</a>
+                    <a target="_blank" href="https://author.baidu.com/home?from=bjh_article&app_id=1790832269223398" title="百家号：巴甫洛夫的实验">百家号：巴甫洛夫的实验</a>                  
+                    <a target="_blank" href="https://fintechworker.20160808.xyz" title="IT民工 On Cloudflare">IT民工&nbsp;On&nbsp;Cloudflare</a>                  
+                    <a target="_blank" href="https://fintechworker.github.io" title="IT民工 On GitHub">IT民工&nbsp;On&nbsp;GitHub</a>                  
+                    <a target="_blank" href="https://fintechworker-github-io.vercel.app" title="IT民工 On Vercel">IT民工&nbsp;On&nbsp;Vercel</a>                  
+                
+				</div>
+            </div>
+			 <!-- 建站史 -->
+            <div class="ku" style="height:300px;">
+                <div class="title">有点懒啊！</div>
+                <div class="neighbor" >
+他有点懒啊！
+				</div>
+            </div>
+        </div>
+
+    </div>
+</div>
+<!-- 底部 -->
+<div class="footer">
+    Design by <a href="#">IT民工</a>
+    <br>&copy; <script> document.write(new Date().getFullYear()); </script> <a href="#">IT民工</a>
+</div>
+
+<!-- 侧边栏 -->
+
+<div class="ce">
+    <a class="ceL" href="#" title="返回顶部"><i class="iconfont top">&#xe65b;</i></a>
+</div>
+
+
+</body>
+</html>
